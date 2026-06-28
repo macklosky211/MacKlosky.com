@@ -5,10 +5,9 @@ type ProjectLinksProps = {
   project_name: string;
   project_link?: string;
   github_link?: string;
-  is_expanded?: boolean | null;
 }
 
-export function ProjectLinks({ project_name, project_link, github_link, is_expanded }: ProjectLinksProps) {
+export function ProjectLinks({ project_name, project_link, github_link }: ProjectLinksProps) {
   return (
     <div className="flex gap-2 text-base leading-7">
       {/* Live Project Link */}
@@ -48,17 +47,6 @@ export function ProjectLinks({ project_name, project_link, github_link, is_expan
           Github
         </a>
       )}
-
-      {!is_expanded && (
-        <div 
-          className="flex-none bg-primary-purple-400 hover:bg-primary-purple-300 text-primary-white-100 hover:scale-105
-            border border-primary-blue-900 font-semibold py-2 px-3 rounded-md text-center 
-            transition-all duration-300 active:scale-95 w-1/5"
-          >
-            &#10530;
-        </div>
-      )}
-
     </div>
   );
 }

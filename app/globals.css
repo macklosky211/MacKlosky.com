@@ -1,98 +1,92 @@
+@plugin "@tailwindcss/typography";
 @import "tailwindcss";
 
 @theme {
 
-  --color-primary-white-100: #eef7fa;
-  --color-primary-white-200: #ddeff5;
-  --color-primary-white-300: #cbe6ef;
-  --color-primary-white-400: #badeea;
-  --color-primary-white-500: #a9d6e5;
+    --color-primary-white-100: #eef7fa;
+    --color-primary-white-200: #ddeff5;
+    --color-primary-white-300: #cbe6ef;
+    --color-primary-white-400: #badeea;
+    --color-primary-white-500: #a9d6e5;
 
-  --color-primary-blue-50: #a9d6e5ff;
-  --color-primary-blue-100: #89c2d9ff;
-  --color-primary-blue-200: #61a5c2ff;
-  --color-primary-blue-300: #468fafff;
-  --color-primary-blue-400: #2c7da0ff;
-  --color-primary-blue-500: #2a6f97ff;
-  --color-primary-blue-600: #014f86ff;
-  --color-primary-blue-700: #01497cff;
-  --color-primary-blue-800: #013a63ff;
-  --color-primary-blue-900: #012a4aff;
+    --color-primary-blue-50: #a9d6e5ff;
+    --color-primary-blue-100: #89c2d9ff;
+    --color-primary-blue-200: #61a5c2ff;
+    --color-primary-blue-300: #468fafff;
+    --color-primary-blue-400: #2c7da0ff;
+    --color-primary-blue-500: #2a6f97ff;
+    --color-primary-blue-600: #014f86ff;
+    --color-primary-blue-700: #01497cff;
+    --color-primary-blue-800: #013a63ff;
+    --color-primary-blue-900: #012a4aff;
 
-  --color-primary-purple-50: #faf5ff;
-  --color-primary-purple-100: #f3e8ff;
-  --color-primary-purple-200: #e9d5ff;
-  --color-primary-purple-300: #d8b4fe;
-  --color-primary-purple-400: #c084fc;
-  --color-primary-purple-500: #a855f7;
-  --color-primary-purple-600: #9333ea;
-  --color-primary-purple-700: #7c3aed;
-  --color-primary-purple-800: #6b21a8;
-  --color-primary-purple-900: #581c87;
+    --color-primary-purple-50: #faf5ff;
+    --color-primary-purple-100: #f3e8ff;
+    --color-primary-purple-200: #e9d5ff;
+    --color-primary-purple-300: #d8b4fe;
+    --color-primary-purple-400: #c084fc;
+    --color-primary-purple-500: #a855f7;
+    --color-primary-purple-600: #9333ea;
+    --color-primary-purple-700: #7c3aed;
+    --color-primary-purple-800: #6b21a8;
+    --color-primary-purple-900: #581c87;
 
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-large), sans-serif !important;
+@layer base {
+    h1 {
+        font-size: 2.25rem;
+    }
+
+    h2 {
+        font-size: 1.875rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    h4 {
+        font-size: 1.25rem;
+    }
+
+    h5 {
+        font-size: 1.125rem;
+    }
+
+    h6 {
+        font-size: 1rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-large), sans-serif !important;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        word-break: break-words;
+    }
+
+    code {
+        white-space: pre-wrap;
+        word-break: break-words;
+    }
 }
 
 html {
-  scroll-behavior: smooth;
-  background-color: var(--color-primary-blue-300);
-  font-family: var(--font-para), sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--color-primary-blue-300);
+    font-family: var(--font-para), var(--font-mono), var(--font-large), sans-serif !important;
 }
 
 body {
-  padding: 0;
-  margin: 0;
-  display: block;
-  overflow-x: hidden;
-}
-
-.grow-in {
-  animation: grow-in 1s forwards;
-}
-
-.scroll-dramatic-grow-in {
-  animation: dramatic-grow-in ease both;
-  animation-timeline: view();
-  animation-range: 0% 100%;
-}
-
-@keyframes gentle-bounce {
-  0%, 100% {
-    transform: translate(-50%, -50%) translateY(-4.5rem);
-  }
-  50% {
-    transform: translate(-50%, -50%) translateY(-2.5rem);
-  }
-}
-
-@keyframes grow-in {
-  0% {
-    transform: scale(0);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes dramatic-grow-in {
-  0%, 100% {
-    transform: scale(0.7);
-    opacity: 0.7;
-  }
-  40%, 60% {
-    transform: scale(1);
-    opacity: 1.0;
-  }
-}
-
-@keyframes grow-in-centered {
-  0% {
-    transform: translateX(-50%) scale(0);
-  }
-  100% {
-    transform: translateX(-50%) scale(1);
-  }
+    padding: 0;
+    margin: 0;
+    display: block;
+    overflow-x: hidden;
 }

@@ -10,7 +10,24 @@ export function TitleCard() {
     return (
         <>
             <section id="TitleCard" className="flex flex-col font-(--font-large) items-center justify-center h-screen bg-linear-to-b from-transparent from-5% to-primary-blue-500 text-primary-white-100 text-shadow-lg cursor-default overflow-hidden">
-                <div className="grow-in">
+                <style>
+{`
+.shift-in {
+    animation: shift-in 2s ease-in-out forwards;
+}
+@keyframes shift-in {
+  0% {
+    opacity: 0.25;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+`}
+                </style>
+                <div className="shift-in">
                     <h1 className="flex justify-center text-center text-6xl max-sm:text-4xl font-bold">
                         Samuel&nbsp;
                         <span className="hover:text-primary-purple-400 duration-300 select-none cursor-pointer"
@@ -159,16 +176,18 @@ export function TitleCard() {
                         </a>
                     </h2>
                 </div>
-                <div
-                    className="absolute bottom-10 flex flex-col items-center gap-3 duration-300 hover:text-primary-purple-400 hover:cursor-pointer hover:scale-105 group"
-                    onClick={() => {
-                        posthog.capture('scroll_to_projects_clicked');
-                        document.getElementById("ProjectSection")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    >
-                    <span className="text-xl uppercase">See my projects</span>
-                    <div className="w-6 h-10 rounded-full border-2 border-primary-white-100 group-hover:border-primary-purple-400 flex justify-center pt-2 transition-colors duration-300">
-                        <div className="w-1 h-2 rounded-full bg-primary-white-100 group-hover:bg-primary-purple-400 animate-bounce transition-colors duration-300" />
+                <div className="shift-in absolute bottom-10">
+                    <div
+                        className="scroll-dramatic-grow-out flex flex-col items-center gap-3 duration-300 hover:text-primary-purple-400 hover:cursor-pointer hover:scale-105 group"
+                        onClick={() => {
+                            posthog.capture('scroll_to_projects_clicked');
+                            document.getElementById("ProjectSection")?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        >
+                        <span className="text-xl uppercase">See my projects</span>
+                        <div className="w-6 h-10 rounded-full border-2 border-primary-white-100 group-hover:border-primary-purple-400 flex justify-center pt-2 transition-colors duration-300">
+                            <div className="w-1 h-2 rounded-full bg-primary-white-100 group-hover:bg-primary-purple-400 animate-bounce transition-colors duration-300" />
+                        </div>
                     </div>
                 </div>
 

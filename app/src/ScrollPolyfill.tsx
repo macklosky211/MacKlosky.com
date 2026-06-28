@@ -1,32 +1,34 @@
 "use client"
-
 import { useEffect } from "react"
 
 export default function ScrollPolyfill() {
-    useEffect(() => {
-        let polyfillLoaded = false
+  useEffect(() => {
+    const handler = (event: ErrorEvent) => {
+      if (event.message?.includes("getComputedStyle") ||
+        event.message?.includes("scrollLeft") ||
+        event.message?.includes("is undefined") ||
+        event.message?.includes("is not an object")
+      ) {
+        event.preventDefault()
+        event.stopPropagation()
+        return true
+      }
+    }
 
-        const loadPolyfill = async () => {
-            if (!CSS.supports("animation-timeline: scroll()")) {
-                await import("scroll-timeline-polyfill/dist/scroll-timeline.js")
-                polyfillLoaded = true
-            }
-        }
+    window.addEventListener("error", handler)
 
-        loadPolyfill()
+    const loadPolyfill = async () => {
+      if (!CSS.supports("animation-timeline: scroll()")) {
+        await import("scroll-timeline-polyfill/dist/scroll-timeline.js")
+      }
+    }
 
-        const onPageShow = async () => {
-            if (polyfillLoaded) {
-                await import("scroll-timeline-polyfill/dist/scroll-timeline.js")
-            }
-        }
+    loadPolyfill()
 
-        window.addEventListener("pageshow", onPageShow)
+    return () => {
+      window.removeEventListener("error", handler)
+    }
+  }, [])
 
-        return () => {
-            window.removeEventListener("pageshow", onPageShow)
-        }
-    }, [])
-
-    return null
+  return null
 }
