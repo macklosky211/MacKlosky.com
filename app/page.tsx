@@ -81,7 +81,7 @@ export function ProjectCards() {
       />
       <ProjectPreviewCard
         project_name="Godot Shader Collection"
-        image_url="/images/shader_thumbnail.gif"
+        video_url="/images/shaders/noisy_grid.mp4"
         technologies={[GODOT_CARD, GLSL_CARD, GIT_CARD]}
         sub_page_url="shaders"
         preview_content={{

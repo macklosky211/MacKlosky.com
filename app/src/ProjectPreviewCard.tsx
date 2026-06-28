@@ -8,6 +8,7 @@ import posthog from "posthog-js";
 type ProjectPreviewCardProps = {
   project_name: string;
   image_url?: string;
+  video_url?: string;
   project_link?: string;
   github_link?: string;
   technologies?: Technology[];
@@ -61,6 +62,15 @@ export function ProjectPreviewCard(props: ProjectPreviewCardProps) {
               priority={true}
               placeholder="empty"
             />
+          </div>
+        )}
+
+        {/* Video Section */}
+        {props.video_url && (
+          <div className="w-full h-56 overflow-hidden bg-primary-blue-900 relative">
+            <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+              <source src={props.video_url} type="video/mp4" />
+            </video>
           </div>
         )}
 
