@@ -49,7 +49,15 @@ type ProjectSectionProps = {
   children?: React.ReactNode;
 }
 
+
+
 export function ProjectSection({ children }: ProjectSectionProps) {
+  const mem = process.memoryUsage();
+  console.log({
+    heapUsed: `${Math.round(mem.heapUsed / 1024 / 1024)}MB`,
+    heapTotal: `${Math.round(mem.heapTotal / 1024 / 1024)}MB`,
+    rss: `${Math.round(mem.rss / 1024 / 1024)}MB`,
+  });
   return (
     <section id="ProjectSection" className="w-full bg-primary-blue-500 text-primary-white-200 py-20">
       <div className="max-w-7xl mx-auto">
