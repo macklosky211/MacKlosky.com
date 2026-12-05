@@ -126,7 +126,8 @@
 }
 
 html {
-    scroll-behavior: smooth;
+    /* auto, not smooth: the homepage soft snap animates scrollTo per frame. Buttons pass behavior: "smooth" themselves. */
+    scroll-behavior: auto;
     background-color: var(--color-surface-page);
     font-family: var(--font-para), var(--font-mono), var(--font-large), sans-serif !important;
 }

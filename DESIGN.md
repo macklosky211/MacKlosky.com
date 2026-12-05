@@ -1,6 +1,6 @@
 # MacKlosky.com — Design System
 
-Derived from the front page (`app/page.tsx`, `app/src/TitleCard.tsx`, `app/src/ProjectPreviewCard.tsx`, `app/src/Footer.tsx`) and the global theme (`app/globals.css`, `app/layout.tsx`). Stack: Next.js App Router, Tailwind CSS v4, PostHog analytics.
+Derived from the front page (`app/page.tsx`, `app/src/TitleCard.tsx`, `app/src/highlights/`, `app/src/timeline/`, `app/src/Footer.tsx`) and the global theme (`app/globals.css`, `app/layout.tsx`). Stack: Next.js App Router, Tailwind CSS v4, PostHog analytics.
 
 ---
 
@@ -25,7 +25,7 @@ The palette is pastel: a mid dusty-blue page, rose project cards, and pastel tag
 | Role | Token | Hex | Usage |
 |---|---|---|---|
 | Page background | `surface-page` | `#7a98bb` | `html` background |
-| Section background | `surface-section` | `#9cb6d4` | Projects section, hero gradient end, footer gradient |
+| Section background | `surface-section` | `#9cb6d4` | Timeline background, hero gradient end, footer gradient |
 | Media panel | `surface-media` | `#6a87a9` | Image and video placeholder, tag fallback |
 | Card gradient start | `surface-card` | `#f0d8e6` | Card `bg-linear-to-br` from (soft rose) |
 | Card gradient end | `surface-card-end` | `#ebd5e4` | Card `bg-linear-to-br` to |
@@ -47,6 +47,10 @@ Use these tokens only. Do not add raw hex values in components.
 Hero text and hover: the hero sits on the mid-tone page, where a color hover would be unreadable. Hero links use `hover:underline` instead of a color change.
 
 Display text has no text shadow. Hierarchy comes from size and weight only.
+
+### 2.1b Highlight scene and category tokens
+
+Highlight scenes use their own `--color-scene-*` tokens (blueprint, telemetry, dusk, gold); canvas code mirrors them in `app/src/highlights/palette.ts`. Timeline categories use `--color-cat-car` (orange), `--color-cat-game` (purple), `--color-cat-software` (blue) and `--color-cat-hardware` (amber).
 
 ### 2.2 Technology tag colors
 
@@ -110,11 +114,10 @@ Base `h1`–`h6` sizes (`globals.css`): 36 / 30 / 24 / 20 / 18 / 16 px. Componen
 
 ## 4. Layout and spacing
 
-- **Container:** project grid is `max-w-7xl mx-auto`. Full-width sections use `w-full`.
-- **Section padding:** `py-20` for the Projects section. Footer uses `py-10`.
-- **Grid:** 1 column below `md`, 2 at `md`, 3 at `lg`. Gap `gap-x-8 gap-y-10`. Cards center with `justify-items-center`.
+- **Homepage order:** hero → three highlight scenes (§6.5) → timeline (§6.6) → footer.
+- **Highlight scenes:** each `100dvh`, two columns (text + framed media), max width 1200px, stacked below `md` (and allowed to grow past one screen there).
+- **Timeline:** centered line in a 1080px track; cards alternate sides at 50% width; below `md` the line moves to the left edge and every card sits to its right.
 - **Hero:** full viewport (`h-screen`), content centered vertically and horizontally. The scroll cue is absolutely positioned at `bottom-10`.
-- **Cards:** `max-w-sm` (`max-w-xs` under `sm`), `min-h-96`, `rounded-lg`, `p-6` content, `h-56` media area.
 - **Spacing scale in use:** `gap-2` (tags and buttons), `gap-3` (scroll cue), `space-x-5` (social row), `mb-3` / `mb-4` / `mb-16` between title, tags and text.
 - **Breakpoints:** `sm` (640px), `md` (768px), `lg` (1024px), and `max-sm:` overrides for mobile. On mobile, icon-only social links, smaller type and stacked footer.
 
@@ -122,18 +125,15 @@ Base `h1`–`h6` sizes (`globals.css`): 36 / 30 / 24 / 20 / 18 / 16 px. Componen
 
 ## 5. Surfaces and elevation
 
-### 5.1 Cards (project preview)
+### 5.1 Timeline cards
 
-- Background: `bg-linear-to-br from-surface-card to-surface-card-end`, a cool dusty mauve-rose. It matches the blue page in hue and saturation, and stays light enough to separate from the section.
-- Text on cards is deep navy: title `ink-strong`, description `ink-body` (links keep `PreviewCardLink`), subtext `ink-muted`.
-- Border: `border border-accent/35` plus `rounded-lg`
-- Shadow: `shadow-[10px_10px_5px_5px] shadow-shadow-card`. This is a hard, offset drop shadow. Keep it on every card.
-- Tech tags on cards and sub pages have a `border-ink-strong/15` edge, so the violet chip stays visible against the indigo.
-- Media area: `h-56`, background `line` while loading.
+- White card, `14px` radius, a 5px top border in the project's category color, soft navy drop shadow.
+- Text: title `ink-strong`, description `ink-body` (in-text links are `ink-strong` here), tagline italic and muted.
+- Media is always visible at 16:9; projects without media show a striped "photos coming soon" panel.
 
 ### 5.2 Section and footer surfaces
 
-- Projects section: solid `ink-muted0`.
+- Timeline: section blue gradient with a faint white dot pattern.
 - Footer: top border `line-soft`, gradient `from-ink-muted0 to-surface-page/30`.
 
 ### 5.3 Borders
@@ -163,27 +163,11 @@ Rules:
 
 ### 6.2 Section header
 
-- Single `h1`, `text-6xl`, bold, centered, `mb-16`.
-- Only one section header exists on the front page ("Projects"). Future sections should reuse this pattern at a smaller size if needed.
+- The timeline's title ("Everything else I've made") is the only section header on the homepage: centered, white, `clamp(44px, 6vw, 84px)`, with a one-line subtitle.
 
-### 6.3 Project card (`ProjectPreviewCard`)
+### 6.3 Project data (`app/src/projects.tsx`)
 
-Order of content, top to bottom:
-1. **Media** (optional): image (`next/image`, `object-cover`) or looping muted video. Height `h-56`. Shows a skeleton until loaded.
-2. **Title**: `h2`, `text-2xl`, bold, `mb-3`.
-3. **Tech tags** (optional): flex-wrap row, `gap-2`, colored by category (§2.2).
-4. **Description**: `text-lg`, `text-ink-body`, `leading-relaxed`.
-5. **Subtext** (optional): `text-base`, `text-ink-muted`. Used for short jokes or notes.
-6. **Links** (optional, pinned to bottom with `mt-auto`): "Live Project" and/or "Github".
-
-Card states:
-- **Default:** shadow as in §5.1.
-- **Hover (with `sub_page_url`):** scales to 110%, purple ring (`ring-2 ring-accent-ring`), cursor pointer.
-- **Active:** scales to 95%.
-- **Hover (no sub-page):** scales and rings, but cursor stays default.
-- Transitions: `duration-300 transition-all`.
-
-Cards with a sub-page navigate to it. Cards without one are read-only.
+Every homepage project lives in one list. Both the highlights and the timeline read from it. Each project has a category (`software`, `game`, `hardware`, `car`), a date (`YYYY` or `YYYY-MM`), Mac's own description and optional tagline (never reworded), optional media, technologies, links (live, GitHub, absolute sub page path) and an optional `highlight` (order, scene, kicker, stat).
 
 #### Card link buttons (`ProjectLinks`)
 
@@ -198,6 +182,24 @@ Cards with a sub-page navigate to it. Cards without one are read-only.
 
 - `italic`, `ink-body`, underline on hover.
 - Opens in a new tab. Clicks stop propagation.
+
+### 6.5 Highlight scenes (`app/src/highlights/`)
+
+Three full-screen scenes, in this order: Rotary tester (blueprint), Mouflon.dev (telemetry dashboard), Hytale mods (dusk voxel island). Each has its own canvas background drawn in code (`draw/*.ts`, run by `SceneCanvas`), its own type and chip skin (`highlights.module.css`) and its own media frame (taped print, archived browser window, gold frame).
+
+- Text order: kicker, title, description, stat or tagline, tech tags (`TechTag` with a `skin`), "Read more" (only when the project has a sub page).
+- Entrance once 30% is visible: text fades up 24px with a 0.1s stagger; media rises in 0.3s later; a count stat counts up over 1.4s.
+- Right-edge progress dots appear only while a scene covers the viewport's midline (hidden below `md`).
+- Canvases cap device pixel ratio at 2 and only draw while on screen.
+- Avoid: blurred-image backgrounds with dark gradients, pixel fonts, fast or busy motion. These were tried and rejected.
+
+### 6.6 Timeline (`app/src/timeline/`)
+
+- Newest first, grouped by year. Each year has a pill on the line and a huge outlined year that stays pinned behind its cards.
+- A line fills with the category gradient as you scroll, led by a soft glowing point.
+- Each card has a category node on the line (`CAR`, `▶`, `</>`, `HW`) and a short connector.
+- Motion: cards fade and slide 40px in from their side, media wipes open from the line, hover lifts 6px with a category outline. No rotation, parallax or pulse rings.
+- The card title links to the sub page; clicking the card does too. Live/GitHub buttons (`ProjectLinks`) and tech tags stay on the card.
 
 ### 6.4 Footer
 
@@ -256,8 +258,9 @@ Social links hide their text label (`max-w-0`) and expand it on hover (`group-ho
 
 ### 8.4 Scrolling
 
-- Smooth scroll is set on `html`.
-- Hero scroll cue and footer "Back to Top" use `scrollIntoView({ behavior: "smooth" })` on `ProjectSection` and `TitleCard` IDs.
+- `html` uses `scroll-behavior: auto`. Do not set it to `smooth`: the homepage soft snap animates `scrollTo` per frame.
+- Hero scroll cue and footer "Back to Top" use `scrollIntoView({ behavior: "smooth" })` on `ProjectSection` and `TitleCard` IDs. `#ProjectSection` wraps the highlights; sub page back links target it too.
+- **Soft snap** (`useSoftSnap`): scrolling is free; ~70ms after it stops, between the hero and the last highlight, the page eases onto a scene (direction-aware: 20% into the next scene commits to it). Past the last highlight it snaps back only within 35% of a screen going down, or once more than half of it is visible going up. Any wheel, touch, key or click cancels it. Off with reduced motion.
 
 ---
 
@@ -277,7 +280,7 @@ PostHog events are fired on user actions. Every new interactive element should f
 
 | Event | Fired by |
 |---|---|
-| `entered_sub_page` | Card click (with project name) |
+| `entered_sub_page` | Highlight "Read more" or timeline card click (with project name, `placement`) |
 | `project_link_clicked` | Live Project button |
 | `github_link_clicked` | Github button |
 | `preview_card_link_clicked` | In-text link |
@@ -288,18 +291,17 @@ PostHog events are fired on user actions. Every new interactive element should f
 | `scroll_to_top_clicked` | Footer Back to Top |
 | `name_scrambler_clicked` | Name scrambler |
 | `back_to_projects_clicked` | Sub page back link (with project name) |
-| `project_card_viewed` | A project card first becomes half visible (with project name) |
-| `project_card_hovered` | A card is hovered for at least 500 ms (with project name, `dwell_ms`) |
+| `project_card_viewed` | A highlight or timeline card first becomes half visible (with project name, `placement`: `highlight` or `timeline`) |
 | `sub_page_viewed` | A sub page loads, from a card or a direct visit (with project name) |
 | `sub_page_time_spent` | Leaving a sub page or hiding the tab (with project name, `seconds`) |
 | `sub_page_scroll_depth` | Sub page scroll reaches 25/50/75/100% (with project name, `depth_percent`) |
 | `sub_page_media_viewed` | A screenshot or video first becomes half visible (with project name, `media_index`, `media_src`, `media_kind`) |
 | `home_scroll_depth` | Homepage scroll reaches 25/50/75/100% (`depth_percent`) |
-| `projects_section_viewed` | The Projects section first becomes half visible on the homepage |
+| `projects_section_viewed` | The first highlight first becomes half visible on the homepage |
 
 Link events (`project_link_clicked`, `github_link_clicked`) also carry `location`: `card` on the homepage, `sub_page` on a sub page.
 
-Use these to see what people look at and what holds their interest: card views vs. clicks show what gets skipped, `project_card_hovered` dwell shows what draws a pause, and `sub_page_time_spent` with scroll depth and media views shows how far people read.
+Use these to see what people look at and what holds their interest: card views vs. clicks show what gets skipped, and `sub_page_time_spent` with scroll depth and media views shows how far people read.
 
 Event names are `snake_case`. Pass context as the second argument object.
 

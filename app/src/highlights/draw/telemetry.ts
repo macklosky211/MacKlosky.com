@@ -41,6 +41,6 @@ export const drawTelemetry: DrawFn = (ctx, w, h, t, state) => {
     ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = sr.col + "08"; ctx.fill();
     const dx = w - 70, ly = lineYAt(arr, STEP_PX, frac, dx) * h;
     ctx.fillStyle = sr.col; ctx.beginPath(); ctx.arc(dx, ly, 3, 0, 7); ctx.fill();
-    ctx.fillStyle = sr.col + "aa"; ctx.fillText(sr.name, w - 62, ly - 8);
+    ctx.fillStyle = sr.col + "aa"; ctx.textAlign = "right"; ctx.fillText(sr.name, dx - 8, ly - 8); ctx.textAlign = "left";
   });
 };

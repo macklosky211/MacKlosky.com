@@ -31,7 +31,7 @@ export function HighlightScene({ project, sceneRef }: { project: Project; sceneR
   const text = (
     <div ref={viewed} className={scene.panel ? styles.panel : undefined}>
       <div className={`${styles.kick} ${styles.rv}`}>{highlight.kicker}</div>
-      <h2 className={`${styles.title} ${styles.rv}`}>{project.name}</h2>
+      <h2 className={`${styles.title} ${styles.rv}`}><span>{project.name}</span></h2>
       <div className={`${styles.desc} ${styles.rv}`}>
         {project.description}
         {stat.kind === "faces" && project.tagline && <p className={styles.tagline}>{project.tagline}</p>}

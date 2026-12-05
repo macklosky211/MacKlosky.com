@@ -9,8 +9,11 @@ export const drawBlueprint: DrawFn = (ctx, w, h, t, state) => {
   for (let x = 0; x < w; x += 20) { ctx.strokeStyle = x % 100 ? C.gridMinor : C.gridMajor; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
   for (let y = 0; y < h; y += 20) { ctx.strokeStyle = y % 100 ? C.gridMinor : C.gridMajor; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
-  const narrow = w < NARROW, cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.75 : h * 0.38;
-  const R = Math.min(w, h) * (narrow ? 0.18 : 0.24), e = R * 0.15;
+  // On phones the text fills the scene, so the rotor sits large and faint behind it, without callouts.
+  const narrow = w < NARROW, cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.5 : h * 0.38;
+  const R = Math.min(w, h) * (narrow ? 0.36 : 0.24), e = R * 0.15;
+  ctx.save();
+  if (narrow) ctx.globalAlpha = 0.3;
 
   ctx.strokeStyle = C.housing; ctx.lineWidth = 2; ctx.beginPath();
   for (let a = 0; a <= Math.PI * 2 + 0.01; a += 0.02) {
@@ -34,6 +37,7 @@ export const drawBlueprint: DrawFn = (ctx, w, h, t, state) => {
   ctx.beginPath(); ctx.arc(rx, ry, R * 0.28, 0, 7); ctx.strokeStyle = C.hub; ctx.stroke();
   ctx.beginPath(); ctx.arc(cx, cy, R * 0.12, 0, 7); ctx.stroke();
 
+  if (narrow) { ctx.restore(); return; }
   ctx.font = monoFont(state, 11);
   ap.forEach(([x, y], k) => {
     ctx.fillStyle = C.apex; ctx.fillRect(x - 3, y - 3, 6, 6);
@@ -45,4 +49,5 @@ export const drawBlueprint: DrawFn = (ctx, w, h, t, state) => {
   ctx.beginPath(); ctx.moveTo(cx - R - e, top); ctx.lineTo(cx + R + e, top); ctx.stroke();
   ctx.fillText("13B RENESIS HOUSING — NOT TO SCALE", cx - R - e, top - 8);
   ctx.fillText(`e = ${e | 0}px`, cx + R * 0.55, cy + R * 1.25);
+  ctx.restore();
 };

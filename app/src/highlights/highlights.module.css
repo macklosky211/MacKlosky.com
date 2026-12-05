@@ -33,7 +33,9 @@
 /* ===== 01 Rotary: blueprint ===== */
 .blueprint { background: var(--color-scene-blueprint); }
 .blueprint .kick { font-family: var(--font-mono), monospace; font-size: 13px; color: #cfe3ff; letter-spacing: .08em; }
-.blueprint .title { font-family: var(--font-mono), monospace; font-weight: 600; font-size: clamp(32px, 4.2vw, 58px); text-transform: uppercase; letter-spacing: -.02em; }
+/* globals.css forces h1-h6 to --font-large (layered !important), so the mono face is set on an inner span. */
+.blueprint .title > span { font-family: var(--font-mono), monospace; }
+.blueprint .title { font-weight: 600; font-size: clamp(32px, 4.2vw, 58px); text-transform: uppercase; letter-spacing: -.02em; }
 .blueprint .desc { color: var(--color-scene-blueprint-text); }
 .blueprint .tagline { font-family: var(--font-mono), monospace; color: var(--color-scene-blueprint-label); margin-top: 8px; font-size: 14px; }
 .faces { font-family: var(--font-mono), monospace; display: grid; grid-template-columns: repeat(3, auto); gap: 4px 22px; justify-content: start; margin: 20px 0; }
