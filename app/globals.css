@@ -75,6 +75,16 @@
     /* Timeline cards: a light tint of the page blue, softer than white against the section */
     --color-timeline-card: #dbe5f1;
 
+    /* Sub pages: one type scale for every element (app/src/subpage/subpage.module.css) */
+    --text-sub-label: 13px;
+    --text-sub-body: 16px;
+    --text-sub-lead: 19px;
+    --text-sub-stat: 32px;
+    --text-sub-h1: 52px;
+    --text-sub-h1-phone: 36px;
+    /* Sub pages, regular skin: top of the page gradient (sub-page-top → surface-page → surface-section) */
+    --color-sub-page-top: #5f7fae;
+
     /* Timeline categories */
     --color-cat-car: #fb923c;
     --color-cat-game: #c084fc;

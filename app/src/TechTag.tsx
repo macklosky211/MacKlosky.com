@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 import posthog from "posthog-js";
 import type { Technology } from "./technologies";
 
@@ -9,7 +10,10 @@ export function TechTag({ tech, skin }: { tech: Technology; skin?: string }) {
   const className = skin
     ? `${skin} align-middle transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring`
     : "border border-line-soft rounded-md p-2 align-middle transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring";
-  const style = skin ? undefined : { backgroundColor: tech.bg_color || "var(--color-surface-media)" };
+  // A skin may use the technology's own colors through --tag-bg / --tag-fg (the sub page regular skin does).
+  const style = skin
+    ? ({ "--tag-bg": tech.bg_color || "var(--color-surface-media)", "--tag-fg": tech.txt_color || "var(--color-hero-text)" } as React.CSSProperties)
+    : { backgroundColor: tech.bg_color || "var(--color-surface-media)" };
   const label = (
     <p
       className={skin ? "hover:underline" : "text-xs align-middle font-bold hover:underline"}
