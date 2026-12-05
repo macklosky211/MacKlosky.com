@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--page:#7a98bb;--section:#9cb6d4;--ink:#0e1a33;--muted:#e6f4f2;--accent:#bcd3ec;--navy:#1f3350}
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;font-family:Inter,sans-serif;background:var(--page);color:#fff;overflow-x:hidden}
+  h1,h2,h3{font-family:Outfit,sans-serif;margin:0}
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  .hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;scroll-snap-align:start;
+        background:linear-gradient(to bottom,transparent 5%,var(--section))}
+  .hero h1{font-size:56px}.hero p{font-size:28px;color:var(--muted);margin:10px 0}
+  .note{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#0e1a33cc;color:#fff;font-size:12px;
+        padding:6px 14px;border-radius:99px;z-index:50;backdrop-filter:blur(6px)}
+
+  .splash{position:relative;height:100vh;scroll-snap-align:start;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6vw}
+  .splash canvas{position:absolute;inset:0;width:100%;height:100%}
+  .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;max-width:1200px;width:100%}
+  .flip .wrap > :first-child{order:2}
+  .splash h2{font-size:clamp(36px,5.2vw,72px);line-height:1;font-weight:800;margin:12px 0 16px}
+  .desc{font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:44ch}
+  .stat{display:flex;align-items:baseline;gap:12px;margin:20px 0}
+  .stat b{font-family:Outfit;font-size:clamp(44px,5vw,70px);font-weight:800}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .cta{display:inline-block;margin-top:24px;font-weight:700;text-decoration:none;transition:transform .25s}
+  .cta:hover{transform:translateY(-3px)}
+
+  .rv{opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .in .rv{opacity:1;transform:none}
+  .in .rv:nth-child(2){transition-delay:.1s}.in .rv:nth-child(3){transition-delay:.2s}.in .rv:nth-child(4){transition-delay:.3s}
+  .in .rv:nth-child(5){transition-delay:.4s}.in .rv:nth-child(6){transition-delay:.5s}
+  .pop{opacity:0;transform:translateY(50px) scale(.94);transition:all 1s cubic-bezier(.2,.8,.2,1) .3s}
+  .in .pop{opacity:1;transform:none}
+
+  /* ===== 01 HYTALE: pixel world, inventory-panel UI ===== */
+  .s-hy{background:#1b1f45}
+  .s-hy .kick{font-family:Outfit;font-weight:600;font-size:15px;letter-spacing:.04em;color:#f5c542}
+  .s-hy h2{font-family:Outfit;font-weight:800}
+  .panel{background:#161a3aee;padding:30px 32px;border-radius:6px;
+         box-shadow:0 0 0 2px #f5c54299,0 24px 60px -20px #000c;}
+  .s-hy .desc{color:#dcd8f0}
+  .s-hy .stat b{color:#f5c542}
+  .s-hy .stat span{color:#b6c49a}
+  .slot{padding:6px 10px;background:#2b3523;box-shadow:inset 2px 2px 0 #0d100b,inset -2px -2px 0 #4a5833}
+  .s-hy .cta{font-family:Outfit;font-weight:700;font-size:17px;color:#161a3a;background:#f5c542;padding:10px 18px;border-radius:6px;box-shadow:0 4px 0 #a07a14}
+  .s-hy .cta:hover{box-shadow:0 7px 0 #a07a14}
+  .pxframe{padding:8px;background:#161a3a;border-radius:8px;box-shadow:0 0 0 2px #f5c54299,0 30px 60px -20px #000c;margin-top:36vh}
+  @media (max-width:760px){.pxframe{margin-top:0}}
+  .pxframe div{aspect-ratio:16/10;background:center/cover}
+
+  /* ===== 02 MOUFLON: live telemetry dashboard ===== */
+  .s-mo{background:#0a1222}
+  .s-mo .kick{font-family:'IBM Plex Mono';font-size:13px;color:#5eead4}
+  .s-mo .kick::before{content:'';display:inline-block;width:8px;height:8px;border-radius:9px;background:#5eead4;margin-right:8px;animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .s-mo .desc{color:#a9b8d4}
+  .s-mo .stat b{color:#fff}.s-mo .stat span{font-family:'IBM Plex Mono';font-size:13px;color:#7dd3fc}
+  .chip{font-family:'IBM Plex Mono';font-size:12px;padding:4px 10px;border:1px solid #2a3a5c;color:#c7d2fe;border-radius:4px;background:#0f1a30}
+  .s-mo .cta{font-family:'IBM Plex Mono';font-size:14px;color:#5eead4;border-bottom:1px solid #5eead4;padding-bottom:3px}
+  .win{border-radius:10px;overflow:hidden;background:#0f1a30;border:1px solid #2a3a5c;box-shadow:0 30px 70px -20px #000}
+  .win .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid #2a3a5c;font-family:'IBM Plex Mono';font-size:12px;color:#7f8db0}
+  .win .bar i{width:10px;height:10px;border-radius:9px;background:#2a3a5c}
+  .win .bar .arch{margin-left:auto;color:#fca5a5;border:1px solid #7f1d1d;padding:1px 7px;border-radius:4px;font-size:11px}
+  .win .shot{aspect-ratio:16/10;background:center/cover}
+
+  /* ===== 03 ROTARY: blueprint ===== */
+  .s-ro{background:#1b4a86}
+  .s-ro .kick{font-family:'IBM Plex Mono';font-size:13px;color:#cfe3ff;letter-spacing:.08em}
+  .s-ro h2{font-family:'IBM Plex Mono';font-weight:600;font-size:clamp(32px,4.2vw,58px);text-transform:uppercase;letter-spacing:-.02em}
+  .s-ro .desc{color:#dbe9ff}
+  .s-ro .stat{font-family:'IBM Plex Mono';display:grid;grid-template-columns:repeat(3,auto);gap:4px 22px;justify-content:start}
+  .s-ro .stat div{font-size:12px;color:#9fc3f5}.s-ro .stat div b{display:block;font-family:'IBM Plex Mono';font-size:30px;color:#fff;font-weight:600}
+  .s-ro .stat .bad b{color:#ffb4a2}
+  .s-ro .chip{border-color:#cfe3ff66;color:#fff;background:transparent;border-radius:0}
+  .s-ro .cta{font-family:'IBM Plex Mono';font-weight:600;color:#16407a;background:#fff;border:1.5px solid #fff;padding:10px 16px;box-shadow:4px 4px 0 #0b2a55}
+  .taped{position:relative;width:58%;margin:42vh 0 0 auto;transform:rotate(4deg);background:#f4efe6;padding:10px 10px 34px;box-shadow:0 18px 40px -14px #000c}
+  .taped div{aspect-ratio:4/3;background:center/cover}
+  .taped span{position:absolute;bottom:9px;left:12px;font-family:'IBM Plex Mono';font-size:12px;color:#333}
+  .taped::before{content:'';position:absolute;top:-12px;left:38%;width:70px;height:24px;background:#fff7d6cc;transform:rotate(-6deg)}
+  .s-ro .pop{transform:translateY(50px) rotate(10deg)}.s-ro.in .pop{transform:rotate(4deg)}
+
+  .dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40;opacity:0;transition:opacity .4s}
+  .dots.show{opacity:1}.dots i{width:8px;height:8px;border-radius:99px;background:#ffffff55;transition:all .3s}.dots i.on{height:26px;background:#fff}
+
+  /* ---- v3 fixes for highlight readability ---- */
+  .s-hy .stat b{font-family:Outfit;font-weight:800}
+  .s-hy .stat span{font-family:Outfit;font-weight:600;font-size:20px;color:#f5c542}
+  .slot{font-family:Inter;font-weight:700;font-size:13px;color:#fff;background:#2d3170;border-radius:4px;box-shadow:inset 0 0 0 1px #f5c54266}
+  .chip{font-size:13px;font-weight:600;color:#fff;background:#1c2b4a;border-color:#5eead499}
+  .s-mo .stat b{font-size:clamp(36px,4vw,56px)}
+  .s-ro .chip{background:#fff;color:#16407a;border-color:#fff;font-weight:600}
+
+  /* ---- TIMELINE v3 ---- */
+  .tl{--sw:#60a5fa;--game:#c084fc;--hw:#fbbf24;--car:#fb923c;
+      background:radial-gradient(#ffffff26 1px,transparent 1.5px) 0 0/22px 22px, linear-gradient(#9cb6d4,#7f9fc4);
+      padding:16vh 6vw 24vh;position:relative;color:var(--ink);overflow:hidden}
+  .tl h2.title{text-align:center;font-size:clamp(44px,6vw,84px);color:#fff;font-weight:800;line-height:1}
+  .tl .sub{text-align:center;color:#1b2d4d;margin:14px 0 10vh;font-size:17px}
+  .track{position:relative;max-width:1080px;margin:0 auto}
+  .line{position:absolute;left:50%;top:0;bottom:0;width:4px;background:#ffffff38;transform:translateX(-50%);border-radius:4px}
+  .line .fill{position:absolute;inset:0;background:linear-gradient(var(--car),var(--game),var(--sw),var(--hw));transform-origin:top;transform:scaleY(0);border-radius:4px}
+  .comet{position:absolute;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:99px;background:#fff;z-index:3;
+         box-shadow:0 0 0 5px #ffffff33,0 0 14px 2px #ffffffaa}
+
+  .ygroup{position:relative}
+  .ybig{position:sticky;top:42vh;height:0;z-index:0;pointer-events:none;text-align:center}
+  .ybig span{display:inline-block;transform:translateY(-50%);font-family:Outfit;font-weight:800;font-size:min(30vw,340px);line-height:1;
+             color:transparent;-webkit-text-stroke:2px #ffffff55;letter-spacing:-.04em}
+  .year{position:relative;text-align:center;margin:70px 0 40px;z-index:2}
+  .year span{display:inline-block;background:#0e1a33;color:#fff;font-family:Outfit;font-weight:800;font-size:20px;padding:6px 18px;border-radius:99px;
+             transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+  .year.in span{transform:scale(1)}
+
+  .entry{position:relative;width:50%;padding:0 64px 64px;z-index:1;perspective:1200px}
+  .entry.r{margin-left:50%}
+  .node{position:absolute;top:38px;width:46px;height:46px;border-radius:99px;background:#0e1a33;color:#fff;display:flex;align-items:center;justify-content:center;
+        font:700 14px 'IBM Plex Mono';border:3px solid var(--c);transform:scale(0);transition:transform .6s cubic-bezier(.3,1.3,.5,1) .15s;z-index:3}
+  .entry.l .node{right:-23px}.entry.r .node{left:-23px}
+  .entry.in .node{transform:none}
+  .entry.l::before,.entry.r::before{content:'';position:absolute;top:60px;height:3px;width:0;background:var(--c);transition:width .5s ease .35s}
+  .entry.l::before{right:0}.entry.r::before{left:0}.entry.in::before{width:64px}
+
+  .card{position:relative;background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;border-top:5px solid var(--c);
+        box-shadow:0 18px 40px -18px #0e1a33aa;opacity:0;
+        transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+  .entry.l .card{transform:translateX(-40px)}
+  .entry.r .card{transform:translateX(40px)}
+  .entry.in .card{opacity:1;transform:none}
+  .entry.in .card:hover{transform:translateY(-6px);box-shadow:0 34px 60px -20px #0e1a33cc,0 0 0 3px var(--c)}
+  .media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#6a87a9}
+  .media .pic,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover;
+        transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .entry.l .media{clip-path:inset(0 0 0 100%)}.entry.r .media{clip-path:inset(0 100% 0 0)}
+  .media{transition:clip-path 1s cubic-bezier(.7,0,.2,1) .25s}
+  .entry.in .media{clip-path:inset(0)}
+  .card:hover .pic,.card:hover video{transform:scale(1.07)}
+  .when{position:absolute;top:12px;left:12px;font:600 12px 'IBM Plex Mono';color:#fff;background:#0e1a33b3;padding:4px 9px;border-radius:6px;backdrop-filter:blur(4px)}
+  .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 13px 'IBM Plex Mono';color:#fff;
+        background:repeating-linear-gradient(45deg,#6a87a9 0 14px,#7491b3 14px 28px)}
+  .card .body{padding:18px 20px 20px}
+  .card h3{font-size:22px;line-height:1.15}.card p{margin:8px 0 0;font-size:14.5px;color:#1b2d4d;line-height:1.55}
+  .card .aside{margin-top:6px;font-size:13px;color:#4b5c80;font-style:italic}
+  .badge{display:inline-block;font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:10px;
+         background:color-mix(in srgb,var(--c) 22%,#fff);color:#0e1a33}
+  .k-sw{--c:var(--sw)}.k-game{--c:var(--game)}.k-hw{--c:var(--hw)}.k-car{--c:var(--car)}
+
+  @media (max-width:760px){
+    .wrap{grid-template-columns:1fr}.flip .wrap > :first-child{order:0}.taped{margin:20px auto 0;width:80%}
+    .line,.comet{left:22px}.entry,.entry.r{width:100%;margin:0;padding:0 0 44px 64px}
+    .entry.l .node,.entry.r .node{left:-1px;right:auto}.entry.l::before{left:0;right:auto}
+    .entry.l .card{transform:translateX(80px) rotate(3deg)}.entry.l .media{clip-path:inset(0 100% 0 0)}
+    .year{text-align:left}.dots{display:none}.ybig span{font-size:38vw}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="note">Approved prototype (2026-12-04). Open this file directly in a browser. Years are guesses.</div>
+
+<section class="hero">
+  <h1>Samuel Mac Klosky</h1><p>Software Engineer</p>
+  <p style="font-size:16px;opacity:.7;margin-top:40px">(business-card hero stays as is) ↓</p>
+</section>
+
+<div class="dots" id="dots"><i></i><i></i><i></i></div>
+
+<!-- 01 ROTARY -->
+<section class="splash s-ro" data-bg="blueprint">
+  <canvas></canvas>
+  <div class="wrap">
+    <div>
+      <div class="kick rv">DWG 01 — HARDWARE / ARDUINO + C</div>
+      <h2 class="rv">Rotary Compression Tester</h2>
+      <p class="desc rv">My RX8 was, in fact, not okay. So I built a tool that reads compression on each rotor face to find out how not okay.</p>
+      <div class="stat rv">
+        <div>FACE 1<b>98</b></div><div>FACE 2<b>101</b></div><div class="bad">FACE 3<b>62 ⚠</b></div>
+      </div>
+      <div class="tags rv"><span class="chip">ARDUINO</span><span class="chip">C</span><span class="chip">13B RENESIS</span></div>
+      <a class="cta rv" href="#">READ MORE →</a>
+    </div>
+    <div class="taped pop"><div style="background-image:url(../../../public/images/RotaryCompressionTester_thumbnail.png)"></div><span>the real thing, 2025</span></div>
+  </div>
+</section>
+
+<!-- 02 MOUFLON -->
+<section class="splash s-mo flip" data-bg="telemetry">
+  <canvas></canvas>
+  <div class="wrap">
+    <div>
+      <div class="kick rv">02 · mouflon.dev · full-stack SaaS</div>
+      <h2 class="rv">Mouflon.dev</h2>
+      <p class="desc rv">A full-stack SaaS platform built to collect, store, and visualize telemetry data from Hytale servers, designed with scalability and heavy database usage in mind. Created with my brother.</p>
+      <div class="stat rv"><b>Lots of SQL.</b></div>
+      <div class="tags rv"><span class="chip">Java</span><span class="chip">Postgres</span><span class="chip">ClickHouse</span><span class="chip">Hytale</span></div>
+      <a class="cta rv" href="#">Read more →</a>
+    </div>
+    <div class="win pop">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; mouflon.dev/dashboard <span class="arch">archived</span></div>
+      <div class="shot" style="background-image:url(../../../public/images/Mouflon_thumbnail.png)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 HYTALE -->
+<section class="splash s-hy" data-bg="island">
+  <canvas></canvas>
+  <div class="wrap">
+    <div class="panel">
+      <div class="kick rv">03 · Hytale mods</div>
+      <h2 class="rv">Hytale Mods Collection</h2>
+      <p class="desc rv">A collection of Hytale mods developed to extend gameplay systems and improve server customization. Features projects such as daily login rewards, and loot boxes.</p>
+      <div class="stat rv"><b data-count="500">0</b><span>users!</span></div>
+      <div class="tags rv"><span class="slot">Java</span><span class="slot">Hytale API</span><span class="slot">Git</span></div>
+      <a class="cta rv" href="#">Read more ▸</a>
+    </div>
+    <div class="pxframe pop"><div style="background-image:url(../../../public/images/hytale_mods_thumbnail.png)"></div></div>
+  </div>
+</section>
+
+<section class="tl">
+  <h2 class="title">Everything else I've made</h2>
+  <p class="sub">Newest first. Software, games, cars, whatever I was into that month.</p>
+  <div class="track">
+    <div class="line"><div class="fill" id="fill"></div></div>
+    <div class="comet" id="comet"></div>
+
+    <div class="ygroup"><div class="ybig"><span>2026</span></div>
+      <div class="year"><span>2026</span></div>
+      <div class="entry l k-car"><span class="node">CAR</span><div class="card"><div class="media"><div class="soon">photos coming soon</div><span class="when">Nov 2026</span></div><div class="body"><span class="badge">Car</span><h3>RX8 Clutch Replacement</h3><p>Dropped the transmission in my driveway. (Example entry.)</p></div></div></div>
+      <div class="entry r k-game"><span class="node">▶</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/flounder_thumbnail.png)"></div><span class="when">Game jam</span></div><div class="body"><span class="badge">Game</span><h3>FLNDR: Floundering About</h3><p>A very basic game made for The Very Serious Juniper Dev Game Jam, with @Abarr27.</p></div></div></div>
+      <div class="entry l k-sw"><span class="node">&lt;/&gt;</span><div class="card"><div class="media"><video src="../../../public/images/shaders/noisy_grid.mp4" autoplay loop muted playsinline></video><span class="when">Ongoing</span></div><div class="body"><span class="badge">Software</span><h3>Godot Shader Collection</h3><p>Custom GLSL shaders for Godot, exploring visual effects and rendering techniques.</p></div></div></div>
+    </div>
+
+    <div class="ygroup"><div class="ybig"><span>2025</span></div>
+      <div class="year"><span>2025</span></div>
+      <div class="entry r k-hw"><span class="node">HW</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/RotaryCompressionTester_thumbnail.png)"></div><span class="when">Highlight</span></div><div class="body"><span class="badge">Hardware</span><h3>Rotary Compression Tester</h3><p>Measures compression across each chamber of a rotary engine.</p><p class="aside">My RX8 was, in fact, not okay...</p></div></div></div>
+      <div class="entry l k-sw"><span class="node">&lt;/&gt;</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/Mouflon_thumbnail.png)"></div><span class="when">Highlight</span></div><div class="body"><span class="badge">Software</span><h3>Mouflon.dev</h3><p>Telemetry SaaS for Hytale servers.</p><p class="aside">Lots of SQL.</p></div></div></div>
+      <div class="entry r k-game"><span class="node">▶</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/gladiator_arena_thumbnail.png)"></div><span class="when">School project</span></div><div class="body"><span class="badge">Game</span><h3>Gladiator Arena</h3><p>Browser arena fighter built around momentum movement and combo combat.</p></div></div></div>
+      <div class="entry l k-sw"><span class="node">&lt;/&gt;</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/hytale_mods_thumbnail.png)"></div><span class="when">Highlight</span></div><div class="body"><span class="badge">Software</span><h3>Hytale Mods Collection</h3><p>Daily login rewards, loot boxes and server customization.</p><p class="aside">500+ users!</p></div></div></div>
+    </div>
+
+    <div class="ygroup"><div class="ybig"><span>2024</span></div>
+      <div class="year"><span>2024</span></div>
+      <div class="entry r k-game"><span class="node">▶</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/FAM_thumbnail.png)"></div><span class="when">GMTK Jam · 4 days</span></div><div class="body"><span class="badge">Game</span><h3>F.A.M</h3><p>A puzzle game built in four days with @Abarr27.</p><p class="aside">I'm sorry about the 'music' I created...</p></div></div></div>
+      <div class="entry l k-game"><span class="node">▶</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/Stratos_thumbnail.png)"></div></div><div class="body"><span class="badge">Game</span><h3>Stratos</h3><p>Movement arena shooter with peer-to-peer multiplayer.</p><p class="aside">P2P networking included!</p></div></div></div>
+      <div class="entry r k-sw"><span class="node">&lt;/&gt;</span><div class="card"><div class="media"><div class="pic" style="background-image:url(../../../public/images/Fair_Role_Distro_thumbnail.png)"></div></div><div class="body"><span class="badge">Software</span><h3>Fair Role Distributor</h3><p>Discord bot that hands out roles with a time-based priority system.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ---------- reveal + count ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  e.target._visible = e.isIntersecting;
+  if (e.isIntersecting) { e.target.classList.add('in'); countUp(e.target); }
+}), { threshold: .3 });
+document.querySelectorAll('.splash,.entry,.year').forEach(el => io.observe(el));
+function countUp(root){
+  root.querySelectorAll('[data-count]').forEach(b => {
+    if (b.dataset.done) return; b.dataset.done = 1;
+    const end = +b.dataset.count, t0 = performance.now();
+    const tick = t => { const p = Math.min((t - t0) / 1400, 1); b.textContent = Math.round(end * (1 - (1 - p) ** 3)) + (p === 1 ? '+' : '');
+      if (p < 1) requestAnimationFrame(tick); };
+    setTimeout(() => requestAnimationFrame(tick), 500);
+  });
+}
+
+/* ---------- canvas backgrounds ---------- */
+const scenes = [...document.querySelectorAll('.splash')].map(sec => {
+  const c = sec.querySelector('canvas'), ctx = c.getContext('2d');
+  const fit = () => { const d = devicePixelRatio || 1; c.width = c.clientWidth * d; c.height = c.clientHeight * d; ctx.setTransform(d,0,0,d,0,0); };
+  fit(); addEventListener('resize', fit);
+  return { sec, c, ctx, kind: sec.dataset.bg, state: {} };
+});
+
+/* 01: pixel terrain, slow wave of light, loot sparkles */
+function hash(x,y){ const s = Math.sin(x*127.1 + y*311.7) * 43758.5; return s - Math.floor(s); }
+function vnoise(x,y){ const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi, u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
+  const a=hash(xi,yi), b=hash(xi+1,yi), c=hash(xi,yi+1), d=hash(xi+1,yi+1);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
+/* 03: floating voxel island at dusk, one loot chest with a soft beam */
+const N = 22, ISLAND = (() => {
+  const cells = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const gx = i - N / 2 + .5, gy = j - N / 2 + .5, d = Math.hypot(gx, gy) / (N / 2);
+    const n = vnoise(i * .16 + 3.1, j * .16 + 7.7) * .65 + vnoise(i * .4, j * .4) * .35;
+    const hgt = Math.round((n * 1.25 - d * d * 1.05) * 9);
+    if (hgt < 1 || d > 1) continue;
+    const top = hgt <= 1 ? 'water' : hgt === 2 ? 'sand' : hgt <= 5 ? 'grass' : hgt <= 7 ? 'stone' : 'snow';
+    cells.push({ gx, gy, z: top === 'water' ? 1 : hgt, top, under: Math.round((1 - d) * 7 + hash(i, j) * 2), v: hash(j, i) * .08 });
+  }
+  cells.sort((a, b) => (a.gx + a.gy) - (b.gx + b.gy));
+  const peak = cells.filter(c => c.top === 'grass').reduce((m, c) => c.z > m.z ? c : m, { z: -1 });
+  return { cells, peak };
+})();
+const PAL = { water:['#4f9bd8','#2f6ea8'], sand:['#e6d396','#a8885a'], grass:['#79b852','#7a5634'], stone:['#a3a9b2','#6c727b'], snow:['#f1f4f8','#7b818a'] };
+function shade(hex, k){ const n = parseInt(hex.slice(1), 16); return `rgb(${(n>>16)*k|0},${(n>>8&255)*k|0},${(n&255)*k|0})`; }
+function column(ctx, X, Y, s, Htop, Hbot, topCol, sideCol, lit){
+  // top rhombus at (X,Y); sides drop from Htop down to Hbot (in px)
+  ctx.fillStyle = shade(sideCol, .78 * lit);
+  ctx.beginPath(); ctx.moveTo(X - s, Y + s / 2); ctx.lineTo(X, Y + s); ctx.lineTo(X, Y + s + Hbot); ctx.lineTo(X - s, Y + s / 2 + Hbot); ctx.fill();
+  ctx.fillStyle = shade(sideCol, .56 * lit);
+  ctx.beginPath(); ctx.moveTo(X, Y + s); ctx.lineTo(X + s, Y + s / 2); ctx.lineTo(X + s, Y + s / 2 + Hbot); ctx.lineTo(X, Y + s + Hbot); ctx.fill();
+  ctx.fillStyle = shade(topCol, lit);
+  ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + s, Y + s / 2); ctx.lineTo(X, Y + s); ctx.lineTo(X - s, Y + s / 2); ctx.fill();
+}
+function drawIsland(sc, t){
+  const { ctx, c } = sc, w = c.clientWidth, h = c.clientHeight, narrow = w < 760;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#1b1f45'); g.addColorStop(.6, '#3b2f63'); g.addColorStop(1, '#6b4a73');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // stars + slow clouds
+  for (let k = 0; k < 70; k++) { const a = .25 + .25 * Math.sin(t * .5 + k); ctx.fillStyle = `rgba(255,255,255,${a})`;
+    ctx.fillRect(hash(k, 1) * w, hash(1, k) * h * .7, 2, 2); }
+  ctx.fillStyle = '#ffffff0c';
+  for (let k = 0; k < 4; k++) { const x = ((hash(k, 9) * w + t * (6 + k * 2)) % (w + 400)) - 200, y = h * (.15 + k * .17);
+    ctx.beginPath(); ctx.ellipse(x, y, 180 + k * 40, 26, 0, 0, 7); ctx.fill(); }
+  // island
+  const s = narrow ? w / (N * 2.6) : Math.min(w * .5, h * 1.0) / (N * 1.55);
+  const cx = narrow ? w * .5 : w * .7, cy = (narrow ? h * .06 : h * .2) + Math.sin(t * .6) * 6;
+  for (const cl of ISLAND.cells) {
+    const X = cx + (cl.gx - cl.gy) * s, Y = cy + (cl.gx + cl.gy) * s / 2 - cl.z * s * .5 + 4 * s;
+    const [top, side] = PAL[cl.top];
+    // underside rock first, then the top block
+    column(ctx, X, Y, s, 0, (cl.z + cl.under) * s * .5, top, cl.top === 'water' ? '#5b3f28' : '#5b3f28', 1 - cl.v);
+    column(ctx, X, Y, s, 0, s * .5, top, side, 1 - cl.v);
+  }
+  // loot chest on the highest grass tile, with a gentle beam
+  const p = ISLAND.peak;
+  if (p.z > 0) {
+    const X = cx + (p.gx - p.gy) * s, Y = cy + (p.gx + p.gy) * s / 2 - p.z * s * .5 + 4 * s - s * .35;
+    const a = .22 + .08 * Math.sin(t * 1.2);
+    const bg = ctx.createLinearGradient(0, Y - h * .45, 0, Y);
+    bg.addColorStop(0, 'rgba(255,214,102,0)'); bg.addColorStop(1, `rgba(255,214,102,${a * 2})`);
+    ctx.fillStyle = bg; ctx.fillRect(X - s * .35, Y - h * .45, s * .7, h * .45 + s * .5);
+    const glow = ctx.createRadialGradient(X, Y + s * .4, 0, X, Y + s * .4, s * 3);
+    glow.addColorStop(0, `rgba(255,214,102,${a * 1.6})`); glow.addColorStop(1, 'rgba(255,214,102,0)');
+    ctx.fillStyle = glow; ctx.fillRect(X - s * 3, Y - s * 2.6, s * 6, s * 6);
+    column(ctx, X, Y, s * .55, 0, s * .45, '#c8913a', '#8a5a26', 1);
+    ctx.fillStyle = '#f5c542'; ctx.fillRect(X - s * .55, Y + s * .5, s * 1.1, 2);
+    for (let k = 0; k < 6; k++) { const ph = (t * .25 + k / 6) % 1;
+      ctx.fillStyle = `rgba(255,226,140,${(1 - ph) * .8})`; ctx.fillRect(X + Math.sin(k * 2.3 + t) * s * .4, Y - ph * h * .3, 3, 3); }
+  }
+}
+
+/* 02: scrolling telemetry graphs */
+const SERIES = [
+  { name: 'players_online', col: '#5eead4', base: .3, amp: .08 },
+  { name: 'tps', col: '#7dd3fc', base: .52, amp: .03 },
+  { name: 'chunk_loads/s', col: '#a78bfa', base: .7, amp: .1 },
+  { name: 'events/s', col: '#f472b6', base: .86, amp: .05 },
+];
+function drawTelemetry(s, t){
+  const { ctx, c } = s, w = c.clientWidth, h = c.clientHeight, step = 6;
+  if (!s.state.v) s.state.v = SERIES.map(sr => Array.from({ length: Math.ceil(w / step) + 2 }, () => sr.base));
+  ctx.fillStyle = '#0a1222'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#ffffff0a'; ctx.lineWidth = 1;
+  const off = (t * 15) % 60;
+  for (let x = -off; x < w; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y < h; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  const N = 8; s.state.acc = (s.state.acc || 0) + 1;
+  const frac = (s.state.acc % N) / N;
+  if (s.state.acc % N === 0) s.state.v.forEach((arr, i) => {
+    const sr = SERIES[i], last = arr[arr.length - 1];
+    arr.shift(); arr.push(Math.max(sr.base - sr.amp * 2, Math.min(sr.base + sr.amp * 2, last + (Math.random() - .5) * sr.amp + (sr.base - last) * .05)));
+  });
+  ctx.font = '11px "IBM Plex Mono"';
+  s.state.v.forEach((arr, i) => {
+    const sr = SERIES[i];
+    ctx.beginPath();
+    arr.forEach((v, k) => { const x = (k - frac) * step, y = v * h; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.strokeStyle = sr.col + '55'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = sr.col + '08'; ctx.fill();
+    const dx = w - 70, u = dx / step + frac, k0 = Math.floor(u), ly = (arr[k0] + (arr[k0 + 1] - arr[k0]) * (u - k0)) * h;
+    ctx.fillStyle = sr.col; ctx.beginPath(); ctx.arc(dx, ly, 3, 0, 7); ctx.fill();
+    ctx.fillStyle = sr.col + 'aa'; ctx.fillText(sr.name, w - 62, ly - 8);
+  });
+}
+
+/* 03: blueprint grid + animated Wankel rotor in epitrochoid housing */
+function drawBlueprint(s, t){
+  const { ctx, c } = s, w = c.clientWidth, h = c.clientHeight;
+  ctx.fillStyle = '#1b4a86'; ctx.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 20) { ctx.strokeStyle = x % 100 ? '#ffffff0d' : '#ffffff22'; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y < h; y += 20) { ctx.strokeStyle = y % 100 ? '#ffffff0d' : '#ffffff22'; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+  const narrow = w < 760, cx = narrow ? w * .5 : w * .7, cy = narrow ? h * .75 : h * .38;
+  const R = Math.min(w, h) * (narrow ? .18 : .24), e = R * .15;
+  ctx.strokeStyle = '#e6f1ffcc'; ctx.lineWidth = 2;
+  // housing (epitrochoid)
+  ctx.beginPath();
+  for (let a = 0; a <= Math.PI * 2 + .01; a += .02) {
+    const x = cx + e * Math.cos(3 * a) + (R + 6) * Math.cos(a), y = cy + e * Math.sin(3 * a) + (R + 6) * Math.sin(a);
+    a ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+  ctx.setLineDash([6, 6]); ctx.strokeStyle = '#e6f1ff44'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx - R * 1.5, cy); ctx.lineTo(cx + R * 1.5, cy); ctx.moveTo(cx, cy - R * 1.4); ctx.lineTo(cx, cy + R * 1.4); ctx.stroke();
+  ctx.setLineDash([]);
+  // rotor
+  const phi = t * .9, rx = cx + e * Math.cos(phi), ry = cy + e * Math.sin(phi), th = phi / 3;
+  const ap = [0, 1, 2].map(k => [rx + R * Math.cos(th + k * 2.0944), ry + R * Math.sin(th + k * 2.0944)]);
+  ctx.beginPath(); ctx.moveTo(...ap[0]);
+  for (let k = 0; k < 3; k++) {
+    const A = ap[k], B = ap[(k + 1) % 3], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+    const ox = mx - rx, oy = my - ry, bulge = .32;
+    ctx.quadraticCurveTo(mx + ox * bulge, my + oy * bulge, B[0], B[1]);
+  }
+  ctx.fillStyle = '#ffffff0f'; ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(rx, ry, R * .28, 0, 7); ctx.strokeStyle = '#ffffff88'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * .12, 0, 7); ctx.stroke();
+  ap.forEach(([x, y], k) => { ctx.fillStyle = '#ffb4a2'; ctx.fillRect(x - 3, y - 3, 6, 6);
+    ctx.fillStyle = '#cfe3ffcc'; ctx.font = '11px "IBM Plex Mono"'; ctx.fillText('APEX ' + (k + 1), x + 8, y - 6); });
+  // dimension callouts
+  ctx.strokeStyle = '#cfe3ff88'; ctx.fillStyle = '#cfe3ffcc'; ctx.lineWidth = 1;
+  const top = cy - R - e - 30;
+  ctx.beginPath(); ctx.moveTo(cx - R - e, top); ctx.lineTo(cx + R + e, top); ctx.stroke();
+  ctx.fillText('13B RENESIS HOUSING — NOT TO SCALE', cx - R - e, top - 8);
+  ctx.fillText('e = ' + (e | 0) + 'px', cx + R * .55, cy + R * 1.25);
+}
+
+const DRAW = { island: drawIsland, telemetry: drawTelemetry, blueprint: drawBlueprint };
+const vis = new IntersectionObserver(es => es.forEach(e => e.target._on = e.isIntersecting), { threshold: 0 });
+scenes.forEach(s => vis.observe(s.sec));
+function frame(ms){
+  const t = ms / 1000;
+  scenes.forEach(s => { if (s.sec._on !== false) DRAW[s.kind](s, t); });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* dots + timeline line */
+const dots = document.getElementById('dots'), splashes = scenes.map(s => s.sec);
+const fill = document.getElementById('fill'), track = document.querySelector('.track');
+addEventListener('scroll', () => {
+  const mid = innerHeight / 2; let active = -1;
+  splashes.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) active = i; });
+  dots.classList.toggle('show', active >= 0);
+  [...dots.children].forEach((d, i) => d.classList.toggle('on', i === active));
+  const r = track.getBoundingClientRect(), p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+  fill.style.transform = `scaleY(${p})`;
+  comet.style.top = (p * r.height) + 'px';
+  comet.style.opacity = p > 0 && p < 1 ? 1 : 0;
+}, { passive: true });
+const comet = document.getElementById('comet'), pics = [...document.querySelectorAll('.media .pic, .media video')];
+
+/* ---------- soft snap: scroll freely, then ease into a nearby scene ---------- */
+const snapTargets = [document.querySelector('.hero'), ...splashes];
+let snapping = false, snapTimer;
+function easeTo(y){
+  const from = scrollY, d = y - from, t0 = performance.now(), dur = Math.min(650, 300 + Math.abs(d) * .5);
+  snapping = true;
+  const step = t => { if (!snapping) return;
+    const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+    scrollTo(0, from + d * e);
+    if (p < 1) requestAnimationFrame(step); else snapping = false; };
+  requestAnimationFrame(step);
+}
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, () => { snapping = false; }, { passive: true }));
+let lastY = scrollY, dir = 1;
+addEventListener('scroll', () => {
+  if (Math.abs(scrollY - lastY) > 1) { dir = Math.sign(scrollY - lastY); lastY = scrollY; }
+  if (snapping) return;
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => {
+    const H = innerHeight, tops = snapTargets.map(el => el.getBoundingClientRect().top);
+    const last = tops.length - 1;
+    if (tops[0] > 0) return;                        // above the hero: nothing to do
+    if (tops[last] <= 0) {                          // at or past the last highlight
+      if (-tops[last] < H * (dir > 0 ? .35 : .5)) easeTo(scrollY + tops[last]);
+      return;                                       // further down: free scrolling in the timeline
+    }
+    const i = tops.findIndex((t, k) => t <= 0 && tops[k + 1] > 0);
+    const progress = -tops[i] / H;                  // 0 = on scene i, 1 = on scene i+1
+    const goNext = dir > 0 ? progress > .2 : progress > .8;
+    const target = tops[goNext ? i + 1 : i];
+    if (Math.abs(target) > 2) easeTo(scrollY + target);
+  }, 70);
+}, { passive: true });
+</script>
+</body>
+</html>
