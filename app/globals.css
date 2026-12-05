@@ -51,6 +51,33 @@
     --color-tag-vcs: #2c8c8c;
     --color-tag-platforms: #3f7fc0;
 
+    /* Highlight scenes (homepage). Canvas drawing mirrors these in app/src/highlights/palette.ts. */
+    --color-scene-blueprint: #1b4a86;
+    --color-scene-blueprint-ink: #16407a;
+    --color-scene-blueprint-shadow: #0b2a55;
+    --color-scene-blueprint-text: #dbe9ff;
+    --color-scene-blueprint-label: #9fc3f5;
+    --color-scene-blueprint-bad: #ffb4a2;
+    --color-scene-telemetry: #0a1222;
+    --color-scene-telemetry-panel: #1c2b4a;
+    --color-scene-telemetry-line: #2a3a5c;
+    --color-scene-telemetry-window: #0f1a30;
+    --color-scene-telemetry-text: #a9b8d4;
+    --color-scene-telemetry-accent: #5eead4;
+    --color-scene-telemetry-archived: #fca5a5;
+    --color-scene-dusk: #1b1f45;
+    --color-scene-dusk-panel: #161a3a;
+    --color-scene-dusk-chip: #2d3170;
+    --color-scene-dusk-text: #dcd8f0;
+    --color-scene-gold: #f5c542;
+    --color-scene-gold-shadow: #a07a14;
+
+    /* Timeline categories */
+    --color-cat-car: #fb923c;
+    --color-cat-game: #c084fc;
+    --color-cat-software: #60a5fa;
+    --color-cat-hardware: #fbbf24;
+
 }
 
 @layer base {
