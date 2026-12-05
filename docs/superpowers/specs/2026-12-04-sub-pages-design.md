@@ -89,7 +89,7 @@ The page owns one continuous background: the header and body are transparent ove
 | Rotary | blueprint grid (`scene-blueprint` tokens) | rotor diagram drawn with the homepage geometry (`housingPoint`, `rotorApexes`), slowly turning | taped print |
 | Mouflon.dev | telemetry dark (`scene-telemetry` tokens) | the telemetry line graph, behind the header only | archived browser window |
 | Hytale mods | dusk (`scene-dusk` tokens) | the voxel island, behind the header only | gold frame |
-| Regular pages | site blue gradient (`surface-page` → `surface-section`) with the faint dot pattern | large faint category glyph (`</>`, `▶`, `⚡`, `CAR`) | rounded card |
+| Regular pages | site blue gradient (`surface-page` → `surface-section`) with the faint dot pattern | large faint category glyph (`</>`, `▶`, `⛭`, `CAR`) | rounded card |
 
 - Regular pages show their category color as a 6px stripe down the left edge, a top border on each block, and a tinted category badge.
 - Header art on highlight pages reuses the homepage draw functions through `SceneCanvas`. It keeps the existing rules: it pauses offscreen, draws one still frame with reduced motion, and caps DPR at 2. On phones it sits faint behind the text, the same as on the homepage scenes.
