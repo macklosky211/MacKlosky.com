@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
 
 // TimelineCard uses the App Router; give it a router outside Next.
-mock.module("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
+mock.module("next/navigation", () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => "/" }));
 
 const { renderToStaticMarkup } = await import("react-dom/server");
 const { TimelineCard } = await import("./TimelineCard");

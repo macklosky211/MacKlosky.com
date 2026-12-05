@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
 
-mock.module("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
+mock.module("next/navigation", () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => "/" }));
 
 const { renderToStaticMarkup } = await import("react-dom/server");
 const { ProjectPage } = await import("./ProjectPage");

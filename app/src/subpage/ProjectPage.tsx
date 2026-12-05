@@ -12,6 +12,7 @@ import { SceneCanvas } from "../highlights/SceneCanvas";
 import { SCENES, SceneMedia } from "../highlights/scenes";
 import { SUB_PAGES } from "./content";
 import { backTarget } from "./backTarget";
+import { wasNavigatedInApp } from "../NavTracker";
 import styles from "./subpage.module.css";
 
 const ART_OPTIONS = { overlay: true, wideArt: true };
@@ -47,7 +48,7 @@ export function ProjectPage({ id }: { id: string }) {
 
   const goBack = (e: React.MouseEvent<HTMLAnchorElement>) => {
     posthog.capture("back_to_projects_clicked", { project_name: name });
-    if (backTarget(document.referrer, window.location.origin, window.history.length) === "history") {
+    if (backTarget(document.referrer, window.location.origin, window.history.length, wasNavigatedInApp()) === "history") {
       e.preventDefault();
       window.history.back();
     }

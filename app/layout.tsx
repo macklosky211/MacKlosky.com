@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Outfit, Inter } from "next/font/google";
 import "./globals.css";
+import { NavTracker } from "./src/NavTracker";
 
 const IbmPlexMono = IBM_Plex_Mono({
   variable: "--font-mono",
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={` ${large_text.variable} ${inter.variable} ${IbmPlexMono.variable} `}>
       <body>
+        <NavTracker />
         {children}
       </body>
     </html>
