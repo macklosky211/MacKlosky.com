@@ -140,7 +140,7 @@ export function TitleCard() {
                             >
                             <Image
                                 src="/images/GitHub_Invertocat_White.svg"
-                                alt="Github Icon"
+                                alt="GitHub Icon"
                                 width={64}
                                 height={64}
                                 className="w-[1em] h-[1em] max-sm:h-[3em] max-sm:w-[3em] inline-block duration-300 hover:scale-110 active:scale-105"

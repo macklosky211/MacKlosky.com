@@ -149,7 +149,7 @@ All of this was drafted by Claude from the existing write-ups. Treat every "What
   - Reverse engineering Java applications (Hytale itself)
 - **Instead of the write-up:** No longer live. Want to see the code? Reach out.
 
-### Hytale Mod's Collection
+### Hytale Mods Collection
 - **Summary:** A few Hytale server mods (loot boxes, daily rewards and the library they share), used by 500+ people.
 - **Stats:** 500+ · Users / 3 · Mods
 - **What I built:**

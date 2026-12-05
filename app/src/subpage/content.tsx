@@ -180,35 +180,35 @@ This project was developed for relative measurement and comparison rather than a
 ## Features
 * Push button test control with no power cycling required between runs
 * Optimized sampling loop to capture pressure peaks during cranking
-* On-device result storing, allowing for live data readings and post test summaries without the need for external devices.
+* On-device result storing, allowing for live data readings and post-test summaries without the need for external devices.
 
 ## Physical Components
-Note: These links were just the first ones that I found when putting together this list, you can easily find cheaper parts with some quick searching.
+Note: These links were just the first ones that I found when putting together this list. You can easily find cheaper parts with some quick searching.
 
 * [Arduino Nano](https://store-usa.arduino.cc/products/arduino-nano)
 * [I2C Display](https://www.amazon.com/Display-SSD1315-Raspberry-WisBlock-Meshtastic/dp/B0DTPFRG8N?th=1) - Note: this can be customized, but I used a 128x64 display.
 * [Pressure Transducer (0–200 PSI)](https://www.amazon.com/Pressure-Transducer-Sensor-Voltage-0-200PSI/dp/B0CNS3HKBM)
 * [Push Button](https://www.elexp.com/products/6mm-square-tact-momentary-switch-7-mm-button-height-2-pin)
 * [Spark Plug Adapter](https://www.summitracing.com/parts/pro-67407)
-* [Brass Pipe Fitting](https://www.amazon.com/Brass-Bushing-Female-Pipe-Male/dp/B07RVC9BWY) - Note: You just need some adapter to attach the pressure transducer to the spark plug adapter, this and some JBWeld worked fine for me, but feel free to experiment.
+* [Brass Pipe Fitting](https://www.amazon.com/Brass-Bushing-Female-Pipe-Male/dp/B07RVC9BWY) - Note: You just need some adapter to attach the pressure transducer to the spark plug adapter. This and some J-B Weld worked fine for me, but feel free to experiment.
 
-I highly recommend a breadboard as well, otherwise you could 3D print some custom housing but I just used a breadboard for simplicity.
+I highly recommend a breadboard as well. Otherwise, you could 3D print some custom housing, but I just used a breadboard for simplicity.
 
-### You Will Need To Weld The Spark Plug Adapter to the Brass Pipe Fitting
-You need a solid air-tight seal so that the pressure transducer can work accurately.
+### You Will Need to Weld the Spark Plug Adapter to the Brass Pipe Fitting
+You need a solid airtight seal so that the pressure transducer can work accurately.
 
 ## Usage
-### Flash The Arduino
+### Flash the Arduino
 **The .ino file presents many different customization options, but also dictates how the Arduino is set for input / output.**
 
-The most important thing when messing with the .ino is to note which pins the button and sensor are meant to be attached, by default I specified the D3 pin for the push button and A0 for the pressure transducer. The I2C display should be attached to the A4 & A5 pins.
+The most important thing when messing with the .ino is to note which pins the button and sensor are meant to be attached to. By default, I specified the D3 pin for the push button and A0 for the pressure transducer. The I2C display should be attached to the A4 & A5 pins.
 
-**It's important to set the screen size (in pixels) correctly, this can be set on lines 22–23.**
+**It's important to set the screen size (in pixels) correctly; this can be set on lines 22–23.**
 
 I recommend using the Arduino IDE to flash the Arduino after specifying all the variables to your liking. Note: You need to install the Adafruit_SSD1306 & Adafruit_GFX libraries for this project to work.
 
-### Simply plug and play
-After flashing the Arduino and wiring everything together you can simply replace your leading sparkplugs and press the button to begin testing.
+### Simply Plug and Play
+After flashing the Arduino and wiring everything together, you can simply replace your leading spark plugs and press the button to begin testing.
 `,
     "hytale-mods": `
 ## Overview
@@ -264,24 +264,24 @@ Each mod includes its own configuration files and setup instructions. Refer to t
     "shaders": `
 Everything you're seeing is a short preview of a shader I've made using the Godot engine's GLSL feature. Most of my shaders have lots of fun parameters that can be adjusted to create cool effects, but I have no idea how I would even showcase those, so unfortunately you'll have to contact me if you would like to see anything in particular!
 
-*Note:* These are all done on simple 2D planes. Any 3D-looking effect is done through an effect known as ray-marching.
+*Note:* These are all done on simple 2D planes. Any 3D-looking effect is done through a technique known as ray-marching.
 
 **Credits**
 
 - [iquilezles.org](https://iquilezles.org/): helped me learn many of the techniques around ray-marching.
-- [jbaker.graphics](https://jbaker.graphics/writings/DEC.html): provided the math behind the fractal in the second video, and good reference for most primitive shapes I used in my ray-marching shaders.
+- [jbaker.graphics](https://jbaker.graphics/writings/DEC.html): provided the math behind the fractal in the second video, and a good reference for most of the primitive shapes I used in my ray-marching shaders.
 `,
     "arena": `
-This is a project developed for CS325 using Godot where the goal was to create a simple playable game. I choose to create a movement focused arena game inspired by games like *Quake* and *Blades & Sorcery*.
+This is a project developed for CS325 using Godot where the goal was to create a simple playable game. I chose to create a movement-focused arena game inspired by games like *Quake* and *Blade & Sorcery*.
 
 ## Overview
 The project centers around a gladiator-style arena idea, emphasizing momentum, combat flow, and simple but responsive AI. This repository includes all scripts and assets used to implement the core gameplay systems and mechanics.
 
 ## Features
-* Scene/Node based architecture based on Godots node system.
+* Scene/node-based architecture built on Godot's node system.
 * Simple state machines for both the player and NPC behavior.
-* Extreme texture compression and optimization to leverage performance and fit on a browser.
-* Modular component based scripts to allow for easy future development and quick changes.
+* Extreme texture compression and optimization to improve performance and fit in a browser.
+* Modular, component-based scripts to allow for easy future development and quick changes.
 
 ## Running the project | Usage
 
@@ -294,8 +294,8 @@ The project centers around a gladiator-style arena idea, emphasizing momentum, c
 
 ## Notes
 
-* This game was created in its entirety by myself, the only exception is the audio.
-* The art was of lower quality on purpose due to the limitations of Itch.io maximum file size of 200mb, so only extremely low resolution textures could be included.
+* This game was created in its entirety by me; the only exception is the audio.
+* The art is lower quality on purpose because of itch.io's 200 MB maximum file size, so only extremely low-resolution textures could be included.
 `,
     "stratos": `
 ## Multiplayer Arena FPS – Alpha
@@ -310,7 +310,7 @@ Stratos is a fast-paced multiplayer arena shooter inspired by games like Quake a
 * Momentum-preserving movement tuned for competitive pacing
 
 ### Multiplayer (Co-op)
-* P2P Networked multiplayer gameplay
+* P2P networked multiplayer gameplay
 * Player movement and combat systems built with multiplayer synchronization in mind
 
 ### Modular Weapon System
@@ -326,7 +326,7 @@ Stratos is a fast-paced multiplayer arena shooter inspired by games like Quake a
 
 ## Project Status
 
-This project is in hiatus and the current alpha primarily serves as a gameplay systems and multiplayer prototype. Visual polish and content depth were intentionally deprioritized in favor of core mechanics, architecture, and iteration speed.
+This project is on hiatus and the current alpha primarily serves as a gameplay systems and multiplayer prototype. Visual polish and content depth were intentionally deprioritized in favor of core mechanics, architecture, and iteration speed.
 
 ## Repository Notes
 
@@ -337,7 +337,7 @@ This project is in hiatus and the current alpha primarily serves as a gameplay s
     "discord-bot": `
 A Discord bot built with **discord.js** that lets users react to a message to choose preferred roles, then automatically distributes those roles in a fair and weighted way using a custom priority system.
 
-> Note: this bot will work without 6 people, but you'll encounter issues such as roles not being filled with less than 3 people.
+> Note: this bot will work with fewer than 6 people, but you'll encounter issues such as roles not being filled with fewer than 3 people.
 > This bot was only designed to work with up to 6 people and will likely break if more than 6 people attempt to use it simultaneously.
 
 ## Features

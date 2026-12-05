@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
     links: { live: "https://hollowhunts.itch.io/floundering-about" },
     description: (
       <span>
-        A very basic game created for the The Very Serious Juniper Dev Game Jam.
+        A very basic game created for The Very Serious Juniper Dev Game Jam.
         Created with my friend {ABARR}
       </span>
     ),
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
         <br />
         NOTE: this project is no longer live.
         <br />
-        If you wish to view the source code please reach out to me directly.
+        If you wish to view the source code, please reach out to me directly.
       </span>
     ),
     tagline: "Lots of SQL.",
@@ -112,13 +112,13 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "hytale-mods",
-    name: "Hytale Mod's Collection",
+    name: "Hytale Mods Collection",
     category: "software",
     date: "2025",
     media: { kind: "image", src: "/images/hytale_mods_thumbnail.png" },
     technologies: [HYTALE_CARD, JAVA_CARD, GIT_CARD],
     links: { live: "https://www.curseforge.com/members/katsi/projects", github: "https://github.com/macklosky211/HytaleModsCollection", subPage: "/hytale_mods" },
-    description: "A collection of Hytale mods developed to extend gameplay systems and improve server customization. Features projects such as daily login rewards, and loot boxes.",
+    description: "A collection of Hytale mods developed to extend gameplay systems and improve server customization. Features projects such as daily login rewards and loot boxes.",
     tagline: "500+ users!",
     highlight: { order: 3, scene: "island", kicker: "03 · Hytale mods", stat: { kind: "count", to: 500, suffix: "+", label: "users!" } },
   },
@@ -158,7 +158,7 @@ export const PROJECTS: Project[] = [
     media: { kind: "image", src: "/images/Fair_Role_Distro_thumbnail.png" },
     technologies: [DISCORD_CARD, JAVASCRIPT_CARD, GIT_CARD],
     links: { github: "https://github.com/macklosky211/Fair-Role-Distributor-Discord-Bot", subPage: "/discord_bot" },
-    description: "A Discord bot that fairly distributes roles using a time based priority system.",
+    description: "A Discord bot that fairly distributes roles using a time-based priority system.",
     tagline: "There's a full priority system!",
   },
 ];
