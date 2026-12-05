@@ -1,5 +1,6 @@
 "use client";
 import posthog from "posthog-js";
+import { smoothScrollToElement } from "./highlights/softSnap";
 
 export default function Footer() {
     return (
@@ -32,7 +33,7 @@ export default function Footer() {
                     <p className="underline flex-1 cursor-pointer hover:text-accent duration-300 hover:scale-105 active:scale-95">
                         <button type="button" className="underline cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring" onClick={() => {
                             posthog.capture('scroll_to_top_clicked');
-                            document.getElementById("TitleCard")?.scrollIntoView({ behavior: "smooth" });
+                            smoothScrollToElement(document.getElementById("TitleCard"));
                         }}>
                             Back to Top
                         </button>

@@ -11,7 +11,7 @@ import { useInViewOnce } from "../analytics";
 import { useRevealOnce } from "./useRevealOnce";
 import styles from "./timeline.module.css";
 
-const NODE: Record<Category, string> = { car: "CAR", game: "▶", software: "</>", hardware: "⚙︎" };
+const NODE: Record<Category, string> = { car: "CAR", game: "▶", software: "</>", hardware: "⚡" };
 const BADGE: Record<Category, string> = { car: "Car", game: "Game", software: "Software", hardware: "Hardware" };
 
 function chipText(p: Project) {

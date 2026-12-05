@@ -90,14 +90,24 @@
 .dots i.on { height: 26px; background: #fff; }
 
 /* Phones, and short screens such as landscape phones: stack text over media. */
+/* Phones, and short screens such as landscape phones: text on top, media fills whatever height is left,
+   so each scene is exactly one screen tall. On very small screens the media stops at 140px and the scene grows. */
 @media (max-width: 767px), (max-height: 600px) {
-  .scene { padding: 72px 20px; }
-  .wrap { grid-template-columns: 1fr; gap: 32px; }
+  .scene { flex-direction: column; align-items: stretch; padding: 40px 20px 28px; }
+  .wrap { flex: 1; display: flex; flex-direction: column; gap: 20px; }
   .flip .wrap > :first-child { order: 0; }
-  .taped { margin: 0 auto; width: 80%; max-width: 420px; }
-  .frame { margin-top: 0; }
-  .frame, .win { width: 100%; max-width: 520px; justify-self: center; }
-  .panel { padding: 22px 20px; }
+  .title { font-size: clamp(28px, 8vw, 40px); margin: 8px 0 10px; }
+  .blueprint .title { font-size: clamp(24px, 7vw, 36px); }
+  .desc { font-size: 15px; line-height: 1.5; }
+  .stat, .faces { margin: 12px 0; }
+  .cta { margin-top: 14px; }
+  .panel { padding: 18px 18px; }
+  .taped, .win, .frame {
+    flex: 1 1 0; min-height: 140px; max-height: 46vh; display: flex; flex-direction: column;
+    width: 100%; max-width: 520px; margin: 0 auto;
+  }
+  .taped { width: 86%; padding-bottom: 30px; }
+  .taped .media, .win .media, .frame .media { flex: 1; aspect-ratio: auto; min-height: 0; }
   .dots { display: none; }
 }
 

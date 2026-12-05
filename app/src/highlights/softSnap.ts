@@ -3,6 +3,18 @@ import { useEffect, type RefObject } from "react";
 
 const SETTLE_MS = 70;
 const ARROW_KEYS = new Set(["ArrowUp", "ArrowDown"]);
+const PROGRAMMATIC_EVENT = "softsnap:programmatic";
+
+/**
+ * Smooth-scroll to an element without the soft snap catching the scroll part way
+ * (a long smooth scroll can pause for a frame over a highlight, which would otherwise snap).
+ */
+export function smoothScrollToElement(el: HTMLElement | null): void {
+  if (!el) return;
+  const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
+  window.dispatchEvent(new CustomEvent(PROGRAMMATIC_EVENT, { detail: top }));
+  window.scrollTo({ top, behavior: "smooth" });
+}
 
 export type SceneRect = { top: number; height: number };
 
@@ -49,6 +61,7 @@ export type SnapEnv = {
  */
 export function createSoftSnap(env: SnapEnv) {
   let snapping = false, frame = 0, timer: unknown, touching = false, keyFree = false;
+  let heading: number | null = null; // target of a button-driven scroll in progress
   let lastY = env.scrollY(), dir: 1 | -1 = 1;
 
   const cancel = () => { snapping = false; env.cancelRaf(frame); };
@@ -69,6 +82,8 @@ export function createSoftSnap(env: SnapEnv) {
 
   const arm = () => {
     disarm();
+    if (heading !== null && Math.abs(env.scrollY() - heading) <= 2) heading = null; // arrived: nothing to snap
+    else if (heading !== null) return;
     if (touching || keyFree || snapping) return;
     timer = env.setTimeout(() => {
       const rects = env.getRects();
@@ -84,9 +99,10 @@ export function createSoftSnap(env: SnapEnv) {
       if (Math.abs(y - lastY) > 1) { dir = y > lastY ? 1 : -1; lastY = y; }
       if (!snapping) arm();
     },
-    onKey(key: string) { cancel(); keyFree = ARROW_KEYS.has(key); },
-    onWheel() { cancel(); keyFree = false; },
-    onTouchStart() { cancel(); disarm(); touching = true; keyFree = false; },
+    onProgrammaticScroll(target: number) { cancel(); disarm(); heading = target; },
+    onKey(key: string) { cancel(); heading = null; keyFree = ARROW_KEYS.has(key); },
+    onWheel() { cancel(); heading = null; keyFree = false; },
+    onTouchStart() { cancel(); disarm(); heading = null; touching = true; keyFree = false; },
     onTouchMove() { cancel(); disarm(); touching = true; },
     onTouchEnd() { touching = false; arm(); },
     dispose() { cancel(); disarm(); },
@@ -115,10 +131,12 @@ export function useSoftSnap(targets: RefObject<HTMLElement | null>[]): void {
     });
 
     const onKey = (e: KeyboardEvent) => snap.onKey(e.key);
+    const onProgrammatic = (e: Event) => snap.onProgrammaticScroll((e as CustomEvent<number>).detail);
     const listeners: [string, EventListener][] = [
       ["scroll", snap.onScroll], ["wheel", snap.onWheel], ["mousedown", snap.onWheel],
       ["touchstart", snap.onTouchStart], ["touchmove", snap.onTouchMove],
       ["touchend", snap.onTouchEnd], ["touchcancel", snap.onTouchEnd], ["keydown", onKey as EventListener],
+      [PROGRAMMATIC_EVENT, onProgrammatic],
     ];
     listeners.forEach(([ev, fn]) => window.addEventListener(ev, fn, { passive: true }));
     return () => { snap.dispose(); listeners.forEach(([ev, fn]) => window.removeEventListener(ev, fn)); };

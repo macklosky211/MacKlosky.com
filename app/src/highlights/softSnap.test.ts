@@ -86,6 +86,27 @@ describe("createSoftSnap controller", () => {
     snap.onWheel(); f.set(1250); snap.onScroll(); f.flush();
     expect(f.y).toBe(2000);
   });
+  test("a button-driven scroll to the top is not snapped part way (Back to Top)", () => {
+    const f = fakeEnv(3600); const snap = createSoftSnap(f.env);
+    snap.onProgrammaticScroll(0);
+    f.set(2250); snap.onScroll(); f.flush();   // the smooth scroll pauses over Mouflon
+    expect(f.y).toBe(2250);
+    f.set(0); snap.onScroll(); f.flush();
+    expect(f.y).toBe(0);
+  });
+  test("after a button-driven scroll arrives, snapping resumes", () => {
+    const f = fakeEnv(3600); const snap = createSoftSnap(f.env);
+    snap.onProgrammaticScroll(1000);
+    f.set(1000); snap.onScroll(); f.flush();
+    snap.onWheel(); f.set(1250); snap.onScroll(); f.flush();
+    expect(f.y).toBe(2000);
+  });
+  test("user input during a button-driven scroll hands control back to the snap", () => {
+    const f = fakeEnv(3600); const snap = createSoftSnap(f.env);
+    snap.onProgrammaticScroll(0);
+    snap.onWheel(); f.set(1250); snap.onScroll(); f.flush();
+    expect(f.y).toBe(1000); // moving up, so it settles back onto highlight 1
+  });
   test("Page Down still ends aligned", () => {
     const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
     snap.onKey("PageDown"); f.set(1875); snap.onScroll(); f.flush();

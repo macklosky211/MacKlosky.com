@@ -2,6 +2,7 @@
 import { useState } from "react";
 import posthog from "posthog-js";
 import Image from "next/image";
+import { smoothScrollToElement } from "./highlights/softSnap";
 
 export function TitleCard() {
     const [MacButtonText, setMacButtonText] = useState("Mac");
@@ -182,7 +183,7 @@ export function TitleCard() {
                         className="flex flex-col items-center gap-3 duration-300 hover:underline underline-offset-4 hover:cursor-pointer hover:scale-105 active:scale-95 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring"
                         onClick={() => {
                             posthog.capture('scroll_to_projects_clicked');
-                            document.getElementById("ProjectSection")?.scrollIntoView({ behavior: "smooth" });
+                            smoothScrollToElement(document.getElementById("ProjectSection"));
                         }}
                         >
                         <span className="text-xl uppercase">See my projects</span>
