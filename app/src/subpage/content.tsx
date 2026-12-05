@@ -75,15 +75,15 @@ export const SUB_PAGES: Record<string, SubPageContent> = {
   },
   "hytale-mods": {
     mediaFit: "square",
-    summary: "A few Hytale server mods (loot boxes, daily rewards and the library they share), used by 500+ people.",
-    stats: [{ value: "500+", label: "Users" }, { value: "3", label: "Mods" }],
+    summary: "A few Hytale server mods (loot boxes, daily rewards and the library they share), with 750+ downloads.",
+    stats: [{ value: "750+", label: "Downloads" }, { value: "3", label: "Mods" }],
     built: [
       "KatsiLib: a shared library that handles JSON config, so the other mods don't repeat it",
       "RewardBoxes: loot crates you open with keys, with rewards set by the server",
       "DailyLoginRewards: daily rewards with streaks, which can hand out RewardBoxes",
     ],
     cameOut: [
-      "500+ users on CurseForge",
+      "750+ downloads on CurseForge",
       "Not maintained anymore, but it still works as a reference",
     ],
     learned: [

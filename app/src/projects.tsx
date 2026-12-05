@@ -119,8 +119,8 @@ export const PROJECTS: Project[] = [
     technologies: [HYTALE_CARD, JAVA_CARD, GIT_CARD],
     links: { live: "https://www.curseforge.com/members/katsi/projects", github: "https://github.com/macklosky211/HytaleModsCollection", subPage: "/hytale_mods" },
     description: "A collection of Hytale mods developed to extend gameplay systems and improve server customization. Features projects such as daily login rewards and loot boxes.",
-    tagline: "500+ users!",
-    highlight: { order: 3, scene: "island", kicker: "03 · Hytale mods", stat: { kind: "count", to: 500, suffix: "+", label: "users!" } },
+    tagline: "750+ downloads!",
+    highlight: { order: 3, scene: "island", kicker: "03 · Hytale mods", stat: { kind: "count", to: 750, suffix: "+", label: "downloads!" } },
   },
   {
     id: "fam",

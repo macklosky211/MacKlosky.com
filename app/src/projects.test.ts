@@ -34,8 +34,8 @@ describe("PROJECTS data", () => {
     for (const p of PROJECTS) if (p.links.subPage) expect(p.links.subPage.startsWith("/")).toBe(true);
   });
 
-  test("hytale-mods stat counts to 500+ users", () => {
-    expect(byId("hytale-mods").highlight!.stat).toEqual({ kind: "count", to: 500, suffix: "+", label: "users!" });
+  test("hytale-mods stat counts to 750+ downloads", () => {
+    expect(byId("hytale-mods").highlight!.stat).toEqual({ kind: "count", to: 750, suffix: "+", label: "downloads!" });
   });
 });
 
