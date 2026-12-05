@@ -4,7 +4,7 @@ import Link from "next/link";
 import posthog from "posthog-js";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
-import type { Category, Project } from "../projects";
+import type { Project } from "../projects";
 import { ProjectLinks } from "../ProjectLinks";
 import { TechTag } from "../TechTag";
 import { useInViewOnce } from "../analytics";
