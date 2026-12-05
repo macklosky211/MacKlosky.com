@@ -259,7 +259,7 @@ Social links hide their text label (`max-w-0`) and expand it on hover (`group-ho
 ### 8.4 Scrolling
 
 - `html` uses `scroll-behavior: auto`. Do not set it to `smooth`: the homepage soft snap animates `scrollTo` per frame.
-- Hero scroll cue and footer "Back to Top" use `scrollIntoView({ behavior: "smooth" })` on `ProjectSection` and `TitleCard` IDs. `#ProjectSection` wraps the highlights; sub page back links target it too.
+- Hero scroll cue and footer "Back to Top" use `scrollIntoView({ behavior: "smooth" })` on `ProjectSection` and `TitleCard` IDs. `#ProjectSection` wraps the highlights. Sub page back links go back in history (or home), §15.
 - **Soft snap** (`useSoftSnap`): scrolling is free; ~70ms after it stops, between the hero and the last highlight, the page eases onto a scene (direction-aware: 20% into the next scene commits to it). Past the last highlight it snaps back only within 35% of a screen going down, or once more than half of it is visible going up. Any wheel, touch, key or click cancels it. Off with reduced motion.
 
 ---
@@ -295,6 +295,7 @@ PostHog events are fired on user actions. Every new interactive element should f
 | `sub_page_viewed` | A sub page loads, from a card or a direct visit (with project name) |
 | `sub_page_time_spent` | Leaving a sub page or hiding the tab (with project name, `seconds`) |
 | `sub_page_scroll_depth` | Sub page scroll reaches 25/50/75/100% (with project name, `depth_percent`) |
+| `sub_page_writeup_opened` | A sub page's "Full write-up" is first expanded (with project name) |
 | `sub_page_media_viewed` | A screenshot or video first becomes half visible (with project name, `media_index`, `media_src`, `media_kind`) |
 | `home_scroll_depth` | Homepage scroll reaches 25/50/75/100% (`depth_percent`) |
 | `projects_section_viewed` | The first highlight first becomes half visible on the homepage |
@@ -391,27 +392,46 @@ These differ from the principles above. Fix them when next touching the related 
 - [ ] Any scroll-linked effect runs through the scroll polyfill path (§12.3).
 - [ ] User actions fire a PostHog event (§10).
 - [ ] New tech tags use an existing category color (§2.2).
-- [ ] Sub pages use ProjectPage (§15) and the shared technology constants in app/src/technologies.ts.
+- [ ] Sub pages are `<ProjectPage id>` (§15) with copy in `SUB_PAGES`; every element uses the sub page type scale.
 
 ---
 
 ## 15. Sub pages
 
-Every project sub page renders through `ProjectPage` (`app/components/project_page.tsx`). Props: `title`, `summary`, `technologies`, `links`, `media`, `details` (markdown).
+Every project sub page is one line, `<ProjectPage id="…" />` (`app/src/subpage/ProjectPage.tsx`). Shared facts (name, category, year, tech, links, media, tagline, highlight scene) come from `PROJECTS`; the page copy comes from `SUB_PAGES` in `app/src/subpage/content.tsx`. Styles live in `app/src/subpage/subpage.module.css`. Approved mockup: `docs/superpowers/specs/2026-12-04-sub-pages-prototype.html`.
 
-Wrapper: `<main>` with `max-w-7xl mx-auto px-4 py-16 flex flex-col gap-10`. The background is the `html` blue.
+Order, top to bottom (the same on every page):
+1. **Nav:** "← Back" on the left, the project's Live/GitHub buttons on the right (`project_link_clicked` / `github_link_clicked`, `location: "sub_page"`). Back goes back in history when the visitor came from this site, otherwise to `/` (`backTarget`), and fires `back_to_projects_clicked`.
+2. **Kicker:** the highlight kicker plus year, or a category badge plus year.
+3. **Title** (`h1`).
+4. **Summary:** one sentence, at most 25 words.
+5. **Tech tags** (`TechTag` with the page's skin).
+6. **Media**, overlapping the bottom of the header. Highlights use their homepage frame; other pages a rounded card. Square images (`mediaFit: "square"`) show 1:1, at most 420px wide.
+7. **Stats strip:** up to 3 stats, value over label. Stats never go inside a block. A `bad` stat shows ⚠ in the bad color.
+8. **Three blocks:** What I built / How it came out / What I learned. Each is a heading plus 2–4 bullets. "How it came out" ends with the project's tagline as an italic aside.
+9. **Full write-up**, collapsed (`<details>`, one rotating ▸). Opening it fires `sub_page_writeup_opened`. A page without a write-up shows its `note` instead.
 
-Order, top to bottom:
-1. **Back link:** "← Projects", a plain `<a>` to `/#ProjectSection`. Classes: `text-ink-body hover:text-accent transition-colors duration-300 min-h-11 inline-flex items-center self-start rounded-sm`, plus a `focus-visible:ring-2 focus-visible:ring-accent-ring` ring. Fires `back_to_projects_clicked` (with `project_name`).
-2. **Title:** `h1`, `text-6xl` (`max-sm:text-4xl`), bold, `font-(--font-large)`, `ink-strong`, centered.
-3. **Summary:** `text-lg`, `ink-body`, `leading-relaxed`, centered, `max-w-3xl mx-auto`.
-4. **Tags:** flex-wrap row, centered, `gap-2`. Colors come from the shared constants in `app/src/technologies.ts` (§2.2).
-5. **Links:** `ProjectLinks`, centered. Buttons get `py-3` under `sm` for tap targets (§12.2). Omitted when there are no links.
-6. **Media grid:** `grid grid-cols-1 md:grid-cols-2 gap-4` (1 column below `md`, 2 at `md` and up). Images use `SkeletonImage` (`w-full h-auto rounded-xl`), videos use `SkeletonVideo` (`w-full h-full object-cover rounded-xl`). Omitted when there is no media.
-7. **Details:** one `<section>` below the media: `bg-ink-muted0 border-3 border-line rounded-xl p-6 prose prose-invert max-w-none text-ink-body`. Markdown links render as `PreviewCardLink` (§6.3).
+Type scale (tokens `--text-sub-*`); no other font sizes on these pages:
 
-Content rules:
-- The summary matches the project's front-page card description.
-- Details are the project README, cleaned of typos and broken markdown, not otherwise rewritten.
-- No fixed-height panels. The page scrolls as a whole; do not trap scrolling in an inner container.
-- Optional parts (tags, links, media, details) are omitted entirely when empty.
+| Token | Size | Used for |
+|---|---|---|
+| label | 13px mono 600, uppercase, 0.06em | back link, kicker, tags, buttons, block headings, stat labels, frame captions |
+| body | 16px Outfit, 1.55 | bullets, aside, note, write-up |
+| lead | 19px | summary |
+| stat | 32px mono 600 | stat values |
+| h1 | 52px (36px under 768px) | title |
+
+Write-up markdown headings are 20px (`h2`) and 17px (`h3`). The decorative category glyph (180px / 120px, `aria-hidden`) is the only exception.
+
+Skins: the page owns one continuous background; header and body are transparent over it.
+
+| Page | Background | Header art |
+|---|---|---|
+| Rotary | blueprint color plus a CSS grid matching the canvas grid (20px / 100px) | rotor drawn over the grid (`overlay`), right half of the header |
+| Mouflon.dev | telemetry dark | telemetry graph, full width, masked out at the bottom |
+| Hytale mods | dusk | voxel island, right of the header, masked on the left and bottom |
+| Others | `sub-page-top` → `surface-page` → `surface-section` with the dot pattern | faint category glyph; 6px category stripe on the left; block top borders in the category color |
+
+Exceptions are block swaps only: Shaders replaces the media with a 10-video grid and has no stats; Mouflon has a note instead of a write-up.
+
+Copy rules: drafted copy is proofread by Mac before it ships; taglines are never reworded.

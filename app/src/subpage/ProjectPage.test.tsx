@@ -31,5 +31,9 @@ describe("ProjectPage", () => {
     expect(html).not.toContain("data-stats=");
   });
   test("the tagline closes the came-out block", () => expect(render("stratos")).toContain("P2P networking included!"));
+  test("square media (the Hytale icon) is shown square, not cropped wide", () => {
+    expect(render("hytale-mods")).toContain('data-media="square"');
+    expect(render("discord-bot")).not.toContain('data-media="square"');
+  });
   test("the back link points home", () => expect(render("arena")).toMatch(/<a[^>]*href="\/"[^>]*>← Back<\/a>/));
 });

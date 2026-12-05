@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "../usePrefersReducedMotion";
 const MAX_DPR = 2;
 
 /** Full-bleed canvas that runs `draw` every frame while on screen (or once, with reduced motion). */
-export function SceneCanvas({ draw, className = "" }: { draw: DrawFn; className?: string }) {
+export function SceneCanvas({ draw, className = "", options }: { draw: DrawFn; className?: string; options?: Record<string, unknown> }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
 
@@ -17,6 +17,7 @@ export function SceneCanvas({ draw, className = "" }: { draw: DrawFn; className?
 
     const state: Record<string, unknown> = {
       mono: getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim() || "monospace",
+      ...options,
     };
     let visible = false, frame = 0;
     const t0 = performance.now();
@@ -48,7 +49,7 @@ export function SceneCanvas({ draw, className = "" }: { draw: DrawFn; className?
     fit();
 
     return () => { cancelAnimationFrame(frame); resize.disconnect(); view.disconnect(); };
-  }, [draw, reduced]);
+  }, [draw, reduced, options]);
 
   return <canvas ref={ref} aria-hidden="true" className={`absolute inset-0 h-full w-full ${className}`} />;
 }

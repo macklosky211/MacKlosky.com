@@ -1,16 +1,20 @@
 import { BLUEPRINT as C } from "../palette";
 import { housingPoint, rotorApexes } from "../geometry";
-import { type DrawFn, isCompact, monoFont } from "./types";
+import { type DrawFn, isNarrow, monoFont } from "./types";
 
 /** Blueprint grid with a Wankel rotor turning inside its epitrochoid housing. */
 export const drawBlueprint: DrawFn = (ctx, w, h, t, state) => {
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
   ctx.lineWidth = 1;
-  for (let x = 0; x < w; x += 20) { ctx.strokeStyle = x % 100 ? C.gridMinor : C.gridMajor; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-  for (let y = 0; y < h; y += 20) { ctx.strokeStyle = y % 100 ? C.gridMinor : C.gridMajor; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  // state.overlay: drawn over a page that already has the blueprint grid (sub page header), so no background.
+  if (state.overlay) ctx.clearRect(0, 0, w, h);
+  else {
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 20) { ctx.strokeStyle = x % 100 ? C.gridMinor : C.gridMajor; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 20) { ctx.strokeStyle = y % 100 ? C.gridMinor : C.gridMajor; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  }
 
   // On phones the text fills the scene, so the rotor sits large and faint behind it, without callouts.
-  const narrow = isCompact(w), cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.5 : h * 0.38;
+  const narrow = isNarrow(w, state), cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.5 : h * 0.38;
   const R = Math.min(w, h) * (narrow ? 0.36 : 0.24), e = R * 0.15;
   ctx.save();
   if (narrow) ctx.globalAlpha = 0.3;

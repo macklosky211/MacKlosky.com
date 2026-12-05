@@ -14,6 +14,8 @@ import { SUB_PAGES } from "./content";
 import { backTarget } from "./backTarget";
 import styles from "./subpage.module.css";
 
+const ART_OPTIONS = { overlay: true, wideArt: true };
+
 /** Reports the first time one media item is on screen. */
 function TrackedMedia({ children, projectName, index, src, kind }: {
   children: ReactNode; projectName: string; index: number; src: string; kind: string;
@@ -104,10 +106,13 @@ export function ProjectPage({ id }: { id: string }) {
 
   return (
     <main className={`${styles.page} ${skinClass}`}>
-      {skin && <div className={styles.art}><SceneCanvas draw={skin.draw} /></div>}
+      {scene === "telemetry" && <div className={styles.art}><SceneCanvas draw={SCENES.telemetry.draw} /></div>}
+      {scene === "island" && <div className={`${styles.art} ${styles.artRight}`}><SceneCanvas draw={SCENES.island.draw} options={ART_OPTIONS} /></div>}
       {!scene && <span className={styles.glyph} aria-hidden="true">{CATEGORY_GLYPH[project.category]}</span>}
 
       <div className={styles.inner}>
+        {/* The rotor sits in the right half of the header, drawn over the page grid. */}
+        {scene === "blueprint" && <div className={`${styles.art} ${styles.artSide}`}><SceneCanvas draw={SCENES.blueprint.draw} options={ART_OPTIONS} /></div>}
         <header className={styles.head}>
           <nav className={styles.nav} aria-label="Project">
             {/* Plain anchor: falls back to a full load of the homepage when there is no history to go back to. */}
@@ -134,7 +139,7 @@ export function ProjectPage({ id }: { id: string }) {
         </header>
 
         <div className={styles.body}>
-          {media && <div className={styles.media}>{media}</div>}
+          {media && <div className={`${styles.media} ${content.mediaFit === "square" ? styles.square : ""}`} data-media={content.mediaFit ?? "wide"}>{media}</div>}
 
           {content.stats.length > 0 && (
             <div className={styles.strip} data-stats={content.stats.length}>

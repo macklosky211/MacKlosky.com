@@ -14,6 +14,8 @@ export type SubPageContent = {
   writeup?: string;
   /** Shown in place of the write-up when there is none. */
   note?: string;
+  /** "square": the media is a square image (an icon), shown 1:1 instead of cropped wide. */
+  mediaFit?: "square";
   /** Replaces the single media slot with a video grid. */
   gallery?: { src: string; alt: string }[];
 };
@@ -72,6 +74,7 @@ export const SUB_PAGES: Record<string, SubPageContent> = {
     note: "No longer live. Want to see the code? Reach out.",
   },
   "hytale-mods": {
+    mediaFit: "square",
     summary: "A few Hytale server mods (loot boxes, daily rewards and the library they share), used by 500+ people.",
     stats: [{ value: "500+", label: "Users" }, { value: "3", label: "Mods" }],
     built: [
