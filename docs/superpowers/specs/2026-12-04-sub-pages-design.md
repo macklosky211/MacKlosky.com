@@ -21,6 +21,7 @@ A visitor (mostly recruiters, but the site is a personal site) should get a high
 - Readable at a glance: short bullets and a few stats, no paragraphs above the fold.
 - Nothing is lost: the current long write-ups stay on the page, collapsed.
 - Mouflon.dev gets a sub page, and its "Read more" appears on the homepage.
+- The homepage Rotary highlight switches to the real readings (54.7 / 53.7 / 58.6), replacing the placeholders.
 - Copy sounds like Mac: short, casual, a bit dry.
 
 ## Non-goals
@@ -118,14 +119,14 @@ All of this was drafted by Claude from the existing write-ups. Treat every "What
 
 ### Rotary Engine Compression Tester
 - **Summary:** A homemade compression tester that reads each rotor face separately, so you can tell which face is the problem.
-- **Stats:** 98 · Face 1 / 101 · Face 2 / 62 ⚠ · Face 3, the bad one ❓ (placeholder readings)
+- **Stats:** 54.7 · Face 1 / 53.7 · Face 2 / 58.6 · Face 3 (Mac's real readings; relative, uncalibrated). No face is flagged ❓ unless Mac says one was the problem.
 - **What I built:**
   - An Arduino Nano and a 0–200 PSI sensor that screw into the spark plug hole
   - A sampling loop fast enough to catch each face's peak while cranking
   - Results on a tiny screen at the end of the test, so no filming a gauge
   - One button to test again, no power cycling
 - **How it came out:**
-  - It worked. It found the bad face.
+  - It worked, with readings for each face at the end of every test
   - Readings are relative, not calibrated PSI, which was enough to compare faces
   - *My RX8 was, in fact, not okay...*
 - **What I learned:**
@@ -134,15 +135,18 @@ All of this was drafted by Claude from the existing write-ups. Treat every "What
 
 ### Mouflon.dev
 - **Summary:** A telemetry platform for Hytale servers, built with my brother Ben. It collected, stored and graphed server stats.
-- **Stats:** 2 · Databases (Postgres + ClickHouse) / 2 · Devs
+- **Stats:** 2 · Databases / ~1 month · Live
 - **What I built:**
-  - Collection of live stats from Hytale servers ❓ (what ran on the server side: a plugin?)
-  - Postgres for accounts and config, ClickHouse for the time-series data ❓ (confirm the split)
+  - A server plugin (basically a game mod) that collected live stats from Hytale servers
+  - Postgres for the website side, ClickHouse for fast access to a lot of telemetry
   - Dashboards for players online, TPS and more
 - **How it came out:**
-  - It ran for real servers, then we shut it down ❓ (how long it ran, how many servers)
+  - Live for about a month
+  - We couldn't get users, and we ran out of budget
   - *Lots of SQL.*
-- **What I learned:** ❓ Mac to supply. Suggested starting point: picking the right database for time-series data.
+- **What I learned:**
+  - A lot of database tooling
+  - Reverse engineering Java applications (Hytale itself)
 - **Instead of the write-up:** No longer live. Want to see the code? Reach out.
 
 ### Hytale Mod's Collection
