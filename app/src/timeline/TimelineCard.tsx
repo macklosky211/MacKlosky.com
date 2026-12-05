@@ -10,9 +10,8 @@ import { TechTag } from "../TechTag";
 import { useInViewOnce } from "../analytics";
 import { useRevealOnce } from "./useRevealOnce";
 import styles from "./timeline.module.css";
+import { CATEGORY_GLYPH, CATEGORY_LABEL } from "../categories";
 
-const NODE: Record<Category, string> = { car: "CAR", game: "▶", software: "</>", hardware: "⚡" };
-const BADGE: Record<Category, string> = { car: "Car", game: "Game", software: "Software", hardware: "Hardware" };
 
 function chipText(p: Project) {
   if (p.highlight) return "Highlight";
@@ -36,7 +35,7 @@ export function TimelineCard({ project, side }: { project: Project; side: "l" | 
 
   return (
     <div ref={ref} className={`${styles.entry} ${styles[side]} ${styles[project.category]} ${shown ? styles.in : ""}`}>
-      <span className={styles.node} aria-hidden="true">{NODE[project.category]}</span>
+      <span className={styles.node} aria-hidden="true">{CATEGORY_GLYPH[project.category]}</span>
       <article className={`${styles.card} ${links.subPage ? styles.clickable : ""}`} onClick={openSubPage}>
         <div className={styles.media}>
           {!media && <div className={styles.soon}>photos coming soon</div>}
@@ -49,7 +48,7 @@ export function TimelineCard({ project, side }: { project: Project; side: "l" | 
           <span className={styles.when}>{chipText(project)}</span>
         </div>
         <div className={styles.body}>
-          <span className={styles.badge}>{BADGE[project.category]}</span>
+          <span className={styles.badge}>{CATEGORY_LABEL[project.category]}</span>
           <h3>
             {links.subPage
               ? <Link href={links.subPage} onClick={(e) => { e.preventDefault(); e.stopPropagation(); openSubPage(); }}>{project.name}</Link>
