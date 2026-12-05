@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     id: "flndr",
     name: "FLNDR: Floundering about",
     category: "game",
-    date: "2026", // placeholder year: confirm with Mac
+    date: "2026",
     dateLabel: "Game jam",
     media: { kind: "image", src: "/images/flounder_thumbnail.png" },
     technologies: [GODOT_CARD, ASEPRITE_CARD, GDSCRIPT_CARD, LORE_CARD],
@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
     id: "shaders",
     name: "Godot Shader Collection",
     category: "software",
-    date: "2026", // placeholder year: confirm with Mac
+    date: "2026",
     media: { kind: "video", src: "/images/shaders/noisy_grid.mp4" },
     technologies: [GODOT_CARD, GLSL_CARD, GIT_CARD],
     links: { subPage: "/shaders" },
@@ -64,7 +64,7 @@ export const PROJECTS: Project[] = [
     id: "rotary",
     name: "Rotary Engine Compression Tester",
     category: "hardware",
-    date: "2025", // placeholder year: confirm with Mac
+    date: "2026",
     media: { kind: "image", src: "/images/RotaryCompressionTester_thumbnail.png" },
     technologies: [ARDUINO_CARD, C_CARD, B13_CARD, GIT_CARD],
     links: { github: "https://github.com/macklosky211/rotary-compression-tester", subPage: "/rotary_project" },
@@ -74,7 +74,6 @@ export const PROJECTS: Project[] = [
       order: 1,
       scene: "blueprint",
       kicker: "DWG 01 — HARDWARE / ARDUINO + C",
-      // Mac's readings: under 60 PSI is basically a non-working rotary, so every face is bad.
       stat: { kind: "faces", faces: [{ label: "FACE 1", value: "54.7", bad: true }, { label: "FACE 2", value: "53.7", bad: true }, { label: "FACE 3", value: "58.6", bad: true }] },
     },
   },
@@ -82,7 +81,7 @@ export const PROJECTS: Project[] = [
     id: "mouflon",
     name: "Mouflon.dev",
     category: "software",
-    date: "2025", // placeholder year: confirm with Mac
+    date: "2025",
     media: { kind: "image", src: "/images/Mouflon_thumbnail.png" },
     technologies: [HYTALE_CARD, JAVA_CARD, POSTGRES_CARD, CLICKHOUSE_CARD, GIT_CARD],
     links: { subPage: "/mouflon" },
@@ -104,7 +103,7 @@ export const PROJECTS: Project[] = [
     id: "arena",
     name: "Gladiator Arena Browser Game",
     category: "game",
-    date: "2025", // placeholder year: confirm with Mac
+    date: "2025",
     dateLabel: "School project",
     media: { kind: "image", src: "/images/gladiator_arena_thumbnail.png" },
     technologies: [GODOT_CARD, GDSCRIPT_CARD, BLENDER_CARD, ADOBE_SUBSTANCE_CARD, GIT_CARD],
@@ -115,7 +114,7 @@ export const PROJECTS: Project[] = [
     id: "hytale-mods",
     name: "Hytale Mod's Collection",
     category: "software",
-    date: "2025", // placeholder year: confirm with Mac
+    date: "2025",
     media: { kind: "image", src: "/images/hytale_mods_thumbnail.png" },
     technologies: [HYTALE_CARD, JAVA_CARD, GIT_CARD],
     links: { live: "https://www.curseforge.com/members/katsi/projects", github: "https://github.com/macklosky211/HytaleModsCollection", subPage: "/hytale_mods" },
@@ -127,7 +126,7 @@ export const PROJECTS: Project[] = [
     id: "fam",
     name: "GMTK Game Jam - F.A.M",
     category: "game",
-    date: "2024", // placeholder year: confirm with Mac
+    date: "2024",
     dateLabel: "GMTK Jam · 4 days",
     media: { kind: "image", src: "/images/FAM_thumbnail.png" },
     technologies: [GODOT_CARD, GDSCRIPT_CARD, BLENDER_CARD, ADOBE_SUBSTANCE_CARD, GIT_CARD],
@@ -144,7 +143,7 @@ export const PROJECTS: Project[] = [
     id: "stratos",
     name: "Stratos",
     category: "game",
-    date: "2024", // placeholder year: confirm with Mac
+    date: "2024",
     media: { kind: "image", src: "/images/Stratos_thumbnail.png" },
     technologies: [GODOT_CARD, GDSCRIPT_CARD, BLENDER_CARD, GIT_CARD],
     links: { github: "https://github.com/macklosky211/Stratos", subPage: "/stratos" },
@@ -155,7 +154,7 @@ export const PROJECTS: Project[] = [
     id: "discord-bot",
     name: "Fair Role Distributor Discord Bot",
     category: "software",
-    date: "2024", // placeholder year: confirm with Mac
+    date: "2024",
     media: { kind: "image", src: "/images/Fair_Role_Distro_thumbnail.png" },
     technologies: [DISCORD_CARD, JAVASCRIPT_CARD, GIT_CARD],
     links: { github: "https://github.com/macklosky211/Fair-Role-Distributor-Discord-Bot", subPage: "/discord_bot" },

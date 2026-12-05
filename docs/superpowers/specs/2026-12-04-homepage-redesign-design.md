@@ -141,9 +141,9 @@ Move the project list out of `app/page.tsx` into one data file. Each project has
 
 ## Content Mac must supply
 
-- Real dates (at least the year) for every project. The prototype's years are guesses based on the current order.
-- Real compression readings for the rotary highlight, or a different stat.
-- The clutch replacement entry: date, a sentence or two, and photos if any.
+- Real dates (at least the year) for every project. Done: Mac set the years, 2026-12-05.
+- Real compression readings for the rotary highlight. Done: 54.7 / 53.7 / 58.6, all faces bad.
+- The clutch replacement entry: deferred until Mac has collected its date, description and photos. The `car` category is ready for it.
 
 ## Calls made during write-up (check these)
 
