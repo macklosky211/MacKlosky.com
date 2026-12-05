@@ -4,14 +4,16 @@ import type { Technology } from "./technologies";
 
 // A technology tag. Linked to the technology's main page when `url` is set.
 // Stops propagation so a tag inside a clickable card does not also open its sub page.
-export function TechTag({ tech }: { tech: Technology }) {
-  const className =
-    "border border-line-soft rounded-md p-2 align-middle transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring";
-  const style = { backgroundColor: tech.bg_color || "var(--color-surface-media)" };
+// `skin` replaces the default look (colors, border, padding) with a caller's class, e.g. a highlight scene's chip.
+export function TechTag({ tech, skin }: { tech: Technology; skin?: string }) {
+  const className = skin
+    ? `${skin} align-middle transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring`
+    : "border border-line-soft rounded-md p-2 align-middle transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring";
+  const style = skin ? undefined : { backgroundColor: tech.bg_color || "var(--color-surface-media)" };
   const label = (
     <p
-      className="text-xs align-middle font-bold hover:underline"
-      style={{ color: tech.txt_color || "var(--color-hero-text)" }}
+      className={skin ? "hover:underline" : "text-xs align-middle font-bold hover:underline"}
+      style={skin ? undefined : { color: tech.txt_color || "var(--color-hero-text)" }}
     >
       {tech.name}
     </p>
