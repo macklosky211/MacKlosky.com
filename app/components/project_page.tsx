@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import posthog from "posthog-js";
 import { ProjectLinks } from "@/app/src/ProjectLinks";
 import { SkeletonImage, SkeletonVideo } from "@/app/src/MediaSkeleton";
-import { PreviewCardLink } from "@/app/src/ProjectPreviewCard";
+import { PreviewCardLink } from "@/app/src/PreviewCardLink";
 import type { Technology } from "@/app/src/technologies";
 import { TechTag } from "@/app/src/TechTag";
 import { useInViewOnce, useScrollDepth, useSubPageTime } from "@/app/src/analytics";
