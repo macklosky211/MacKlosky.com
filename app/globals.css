@@ -72,6 +72,9 @@
     --color-scene-gold: #f5c542;
     --color-scene-gold-shadow: #a07a14;
 
+    /* Timeline cards: a light tint of the page blue, softer than white against the section */
+    --color-timeline-card: #dbe5f1;
+
     /* Timeline categories */
     --color-cat-car: #fb923c;
     --color-cat-game: #c084fc;

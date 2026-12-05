@@ -4,7 +4,14 @@ import posthog from "posthog-js";
 export default function Footer() {
     return (
         <>
-            <section className="h-auto py-10 bg-linear-to-t from-transparent from-5% to-surface-section text-hero-text">
+            {/* Continues the timeline above it: same dot pattern, picking up at its bottom color (surface-page) and deepening downward. */}
+            <section
+                className="h-auto py-10 text-hero-text"
+                style={{
+                    backgroundImage: "radial-gradient(#ffffff26 1px, transparent 1.5px), linear-gradient(var(--color-surface-page), var(--color-surface-media))",
+                    backgroundSize: "22px 22px, auto",
+                }}
+            >
                 <div className="flex flex-row items-center w-full h-full text-center text-3xl max-sm:flex-col max-sm:space-y-5">
                     {/* Left Third - Email */}
                     <p className="flex-1 underline hover:text-accent duration-300 hover:scale-105 active:scale-95">

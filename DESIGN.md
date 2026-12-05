@@ -127,14 +127,14 @@ Base `h1`–`h6` sizes (`globals.css`): 36 / 30 / 24 / 20 / 18 / 16 px. Componen
 
 ### 5.1 Timeline cards
 
-- White card, `14px` radius, a 5px top border in the project's category color, soft navy drop shadow.
+- `timeline-card` background (`#dbe5f1`, a light tint of the page blue, softer than white), `14px` radius, a 5px top border in the project's category color, soft navy drop shadow.
 - Text: title `ink-strong`, description `ink-body` (in-text links are `ink-strong` here), tagline italic and muted.
 - Media is always visible at 16:9; projects without media show a striped "photos coming soon" panel.
 
 ### 5.2 Section and footer surfaces
 
 - Timeline: section blue gradient with a faint white dot pattern.
-- Footer: top border `line-soft`, gradient `from-ink-muted0 to-surface-page/30`.
+- Footer: continues the timeline seamlessly: the same faint dot pattern over a gradient from `surface-page` (the timeline's bottom color) down to `surface-media`.
 
 ### 5.3 Borders
 
