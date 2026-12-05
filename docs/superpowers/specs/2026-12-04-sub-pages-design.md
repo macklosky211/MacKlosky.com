@@ -1,6 +1,6 @@
 # Sub Pages Redesign: Design
 
-Status: awaiting approval (layout approved in the mockup; copy awaiting Mac's proofread)
+Status: approved by Mac, 2026-12-04
 Date: 2026-12-04
 Replaces: the earlier draft of this file (the plain `ProjectPage` template, already built)
 Visual reference: `docs/superpowers/specs/2026-12-04-sub-pages-prototype.html` (approved mockup v3)
@@ -21,7 +21,7 @@ A visitor (mostly recruiters, but the site is a personal site) should get a high
 - Readable at a glance: short bullets and a few stats, no paragraphs above the fold.
 - Nothing is lost: the current long write-ups stay on the page, collapsed.
 - Mouflon.dev gets a sub page, and its "Read more" appears on the homepage.
-- The homepage Rotary highlight switches to the real readings (54.7 / 53.7 / 58.6), replacing the placeholders.
+- The homepage Rotary highlight switches to the real readings (54.7 / 53.7 / 58.6), with all three faces flagged bad, replacing the placeholders.
 - Copy sounds like Mac: short, casual, a bit dry.
 
 ## Non-goals
@@ -119,15 +119,15 @@ All of this was drafted by Claude from the existing write-ups. Treat every "What
 
 ### Rotary Engine Compression Tester
 - **Summary:** A homemade compression tester that reads each rotor face separately, so you can tell which face is the problem.
-- **Stats:** 54.7 · Face 1 / 53.7 · Face 2 / 58.6 · Face 3 (Mac's real readings; relative, uncalibrated). No face is flagged ❓ unless Mac says one was the problem.
+- **Stats:** 54.7 ⚠ · Face 1 / 53.7 ⚠ · Face 2 / 58.6 ⚠ · Face 3. All three are flagged bad: under 60 PSI is basically a non-working rotary.
 - **What I built:**
   - An Arduino Nano and a 0–200 PSI sensor that screw into the spark plug hole
   - A sampling loop fast enough to catch each face's peak while cranking
   - Results on a tiny screen at the end of the test, so no filming a gauge
   - One button to test again, no power cycling
 - **How it came out:**
-  - It worked, with readings for each face at the end of every test
-  - Readings are relative, not calibrated PSI, which was enough to compare faces
+  - It worked. Every face read under 60 PSI, on both rotors
+  - Under 60 is basically a non-working rotary engine
   - *My RX8 was, in fact, not okay...*
 - **What I learned:**
   - Getting an airtight seal between the adapter and the fitting was harder than the code
