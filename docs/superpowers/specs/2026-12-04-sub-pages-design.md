@@ -1,121 +1,248 @@
 # Sub Pages Redesign: Design
 
-Status: draft, awaiting approval
+Status: awaiting approval (layout approved in the mockup; copy awaiting Mac's proofread)
 Date: 2026-12-04
-Source of truth for visual rules: `DESIGN.md`
+Replaces: the earlier draft of this file (the plain `ProjectPage` template, already built)
+Visual reference: `docs/superpowers/specs/2026-12-04-sub-pages-prototype.html` (approved mockup v3)
+Visual rules: `DESIGN.md`
 
 ## Intent
 
-The six project sub pages (`app/shaders`, `app/rotary_project`, `app/discord_bot`, `app/stratos`, `app/hytale_mods`, `app/arena_game`) look and behave inconsistently. Five use a shared `SubPage` component that shows a raw GitHub README beside a thumbnail. Shaders is a one-off. Several READMEs contain typos and broken markdown copied from the source repos. Nothing in `DESIGN.md` defines what a sub page is.
+The homepage now pulls visitors in with three animated highlight scenes and a timeline. The sub pages, reached by "Read more" and by timeline card titles, still use the older plain template and show the project's GitHub README as one long block.
 
-Goal: every sub page follows one designed template that matches the front-page cards, so each project page reads as a finished piece of the site.
+A visitor (mostly recruiters, but the site is a personal site) should get a high-level overview from a sub page: what the project is, what Mac built, and how it turned out. They should get it in under a minute, without reading paragraphs. Anyone who wants the details can still open them.
 
 ## Goals
 
-- One page template used by all six sub pages.
-- Each page has the same structure, spacing, type, and media treatment.
-- Content is readable: no typos, no broken markdown, no fixed-height panels that trap scrolling.
-- The template follows `DESIGN.md` (tokens, type scale, skeletons, tap targets, focus rings, PostHog events).
-- `DESIGN.md` gains a section that defines sub pages, so future pages follow the same rules.
+- Every sub page uses one shared format: same blocks, same order, same type scale and spacing.
+- Each page takes its project's look:
+  - The three highlights (Rotary, Mouflon.dev, Hytale mods) carry their homepage scene art.
+  - The other pages use the site blue tinted with their category color.
+- Readable at a glance: short bullets and a few stats, no paragraphs above the fold.
+- Nothing is lost: the current long write-ups stay on the page, collapsed.
+- Mouflon.dev gets a sub page, and its "Read more" appears on the homepage.
+- Copy sounds like Mac: short, casual, a bit dry.
 
 ## Non-goals
 
-- No changes to the front page or to `ProjectPreviewCard`.
-- No new projects, and no removal of existing ones.
-- No changes to the source repos or the README files on GitHub.
-- No git commit. Changes stay in the working tree for review.
+- No change to the homepage beyond adding Mouflon's link.
+- No new media assets. The pages use the existing images and videos.
+- No sub pages for projects that only link out (FLNDR, F.A.M).
+- No change to the README files on GitHub.
+
+## Anti-goals
+
+- Inconsistent type: every element uses the type scale below, with no one-off sizes. Mac called the first mockup "low effort" for this.
+- Copy that reads as rewritten by someone else. All drafted copy goes through Mac's proofread before it ships.
+- Visible seams: the page background is one continuous surface, never a header color that ends where the photo overlaps it.
+
+## Approaches considered
+
+- **A. One plain template.** Every page looks the same, only the content differs.
+  - Rejected: clicking "Read more" from a highlight scene would land on a generic page.
+- **B. One template, skinned per project.** (Chosen by Mac.)
+  - Same blocks everywhere; each page takes its project's colors and header art.
+  - Per-page exceptions are block swaps, not new layouts.
+- **C. Fully custom pages for the highlights.**
+  - Rejected: three one-off pages to maintain, and "same format" would only hold for half the site.
+
+## The template
+
+Top to bottom:
+
+1. **Nav row.** "← Back" on the left; the project's link buttons (Live, GitHub) on the right.
+2. **Kicker.**
+   - Highlight pages: the scene kicker plus the year, e.g. "DWG 01 — HARDWARE / ARDUINO + C · 2025".
+   - Regular pages: a category badge plus the year.
+3. **Title** (`h1`).
+4. **One-line summary.** One sentence, at most about 25 words.
+5. **Tech tags.**
+6. **Media**, overlapping the bottom of the header area.
+   - Highlight pages use their homepage frame: the taped print on Rotary, the archived browser window on Mouflon, the gold frame on Hytale.
+   - Regular pages use a rounded card.
+7. **Stat strip.** One to three stats; each is a large value with its label directly underneath. Stats never go inside the blocks.
+8. **Three blocks** side by side (stacked on phones): **What I built / How it came out / What I learned**.
+   - Each block holds only a heading and two to four bullets.
+   - "How it came out" may end with the project's tagline as an italic aside.
+9. **Full write-up**, collapsed (`<details>`) with a single rotating arrow. It contains the current markdown write-up.
+
+### Type scale (one scale for every page and element)
+
+| Token | Size | Face | Used for |
+|---|---|---|---|
+| label | 13px | mono, 600, uppercase, 0.06em tracking | back link, kicker, tags, buttons, block headings, stat labels |
+| body | 16px | Outfit 400, line-height 1.55 | bullets, aside, write-up text, write-up summary (700) |
+| lead | 19px | Outfit, line-height 1.5 | one-line summary |
+| stat | 32px | mono 600 | stat values |
+| h1 | 52px desktop / 36px phone | Outfit 800 (Rotary: mono 600 uppercase) | title |
+
+- The full write-up's markdown headings step down from body: `h2` 20px, `h3` 17px, both Outfit 700.
+- The scale lives as tokens; nothing on these pages sets a font size outside it.
+
+### Skins
+
+The page owns one continuous background: the header and body are transparent over it.
+
+| Page | Background | Header art | Media frame |
+|---|---|---|---|
+| Rotary | blueprint grid (`scene-blueprint` tokens) | rotor diagram drawn with the homepage geometry (`housingPoint`, `rotorApexes`), slowly turning | taped print |
+| Mouflon.dev | telemetry dark (`scene-telemetry` tokens) | the telemetry line graph, behind the header only | archived browser window |
+| Hytale mods | dusk (`scene-dusk` tokens) | the voxel island, behind the header only | gold frame |
+| Regular pages | site blue gradient (`surface-page` → `surface-section`) with the faint dot pattern | large faint category glyph (`</>`, `▶`, `⚡`, `CAR`) | rounded card |
+
+- Regular pages show their category color as a 6px stripe down the left edge, a top border on each block, and a tinted category badge.
+- Header art on highlight pages reuses the homepage draw functions through `SceneCanvas`. It keeps the existing rules: it pauses offscreen, draws one still frame with reduced motion, and caps DPR at 2. On phones it sits faint behind the text, the same as on the homepage scenes.
+
+### Exceptions (block swaps allowed by the format)
+
+- **Shaders:** the media slot becomes a grid of all 10 videos (2 columns on desktop, 1 on phones), with no stat strip.
+- **Mouflon.dev:** has no write-up, so there is no "Full write-up" section. Its place is a short note: "No longer live. Want to see the code? Reach out."
+- A page with no stats omits the strip.
+
+### Behavior
+
+- **Back link:** goes back in history when the visitor came from this site, so they return to where they were in the timeline or scenes. Otherwise it goes to `/`. It still fires `back_to_projects_clicked`. *(My call.)*
+- **Analytics:** keep the existing sub-page analytics (time on page, scroll depth, media views, link clicks), and add `sub_page_writeup_opened` when the write-up is expanded. *(My call; follows the `DESIGN.md` §10 snake_case rule.)*
+- **Mobile:** the blocks and stats stack, tap targets stay at least 44px, and the h1 drops to 36px.
+- **Mouflon route:** `/mouflon`. Add `subPage: "/mouflon"` to its project data, which makes its homepage "Read more" and timeline title link appear.
+
+### Data
+
+- Shared facts (name, category, year, tech, links, media, tagline, highlight scene) come from `PROJECTS` in `app/src/projects.tsx`, looked up by id, so nothing is duplicated.
+- Each page file holds only its page content: summary, stats, the three bullet lists, the write-up markdown, and any exception.
+- The shared component replaces `app/components/project_page.tsx`.
+
+## Draft copy (needs Mac's proofread)
+
+All of this was drafted by Claude from the existing write-ups. Treat every "What I learned" list as a guess: the write-ups never say what Mac learned. Lines marked ❓ need a fact from Mac.
+
+### Rotary Engine Compression Tester
+- **Summary:** A homemade compression tester that reads each rotor face separately, so you can tell which face is the problem.
+- **Stats:** 98 · Face 1 / 101 · Face 2 / 62 ⚠ · Face 3, the bad one ❓ (placeholder readings)
+- **What I built:**
+  - An Arduino Nano and a 0–200 PSI sensor that screw into the spark plug hole
+  - A sampling loop fast enough to catch each face's peak while cranking
+  - Results on a tiny screen at the end of the test, so no filming a gauge
+  - One button to test again, no power cycling
+- **How it came out:**
+  - It worked. It found the bad face.
+  - Readings are relative, not calibrated PSI, which was enough to compare faces
+  - *My RX8 was, in fact, not okay...*
+- **What I learned:**
+  - Getting an airtight seal between the adapter and the fitting was harder than the code
+  - How fast you sample matters more than how precise each reading is
+
+### Mouflon.dev
+- **Summary:** A telemetry platform for Hytale servers, built with my brother Ben. It collected, stored and graphed server stats.
+- **Stats:** 2 · Databases (Postgres + ClickHouse) / 2 · Devs
+- **What I built:**
+  - Collection of live stats from Hytale servers ❓ (what ran on the server side: a plugin?)
+  - Postgres for accounts and config, ClickHouse for the time-series data ❓ (confirm the split)
+  - Dashboards for players online, TPS and more
+- **How it came out:**
+  - It ran for real servers, then we shut it down ❓ (how long it ran, how many servers)
+  - *Lots of SQL.*
+- **What I learned:** ❓ Mac to supply. Suggested starting point: picking the right database for time-series data.
+- **Instead of the write-up:** No longer live. Want to see the code? Reach out.
+
+### Hytale Mod's Collection
+- **Summary:** A few Hytale server mods (loot boxes, daily rewards and the library they share), used by 500+ people.
+- **Stats:** 500+ · Users / 3 · Mods
+- **What I built:**
+  - KatsiLib: a shared library that handles JSON config, so the other mods don't repeat it
+  - RewardBoxes: loot crates you open with keys, with rewards set by the server
+  - DailyLoginRewards: daily rewards with streaks, which can hand out RewardBoxes
+- **How it came out:**
+  - 500+ users on CurseForge
+  - Not maintained anymore, but it still works as a reference
+  - *500+ users!*
+- **What I learned:**
+  - How Hytale's server modding works
+  - A shared library early saves a lot of copy-pasting later
+
+### Godot Shader Collection
+- **Summary:** A bunch of GLSL shaders for Godot. Everything that looks 3D is actually ray-marched on a flat 2D plane.
+- **Stats:** none. The video grid is the exception.
+- **What I built:**
+  - 10 shaders with tweakable parameters
+  - 3D-looking scenes made with ray-marching on 2D planes
+  - Fractals, terrain, tunnels and noise effects
+- **How it came out:**
+  - They look cool, but the parameters are hard to show in a video
+  - Want to see one in particular? Reach out
+- **What I learned:**
+  - Ray-marching, mostly from iquilezles.org
+  - The math behind fractals and signed-distance shapes
+- **Write-up:** the current text and credits (iquilezles.org, jbaker.graphics).
+
+### Gladiator Arena Browser Game
+- **Summary:** A movement-focused arena fighting game for CS325, playable in your browser.
+- **Stats:** 1 · Dev (everything but the audio) / 200 MB · itch.io size limit
+- **What I built:**
+  - Momentum-based movement inspired by Quake and Blade & Sorcery
+  - Simple state machines for the player and the NPCs
+  - Modular components, so changes stay quick
+- **How it came out:**
+  - It's playable on itch.io in a browser
+  - The textures are low-res on purpose to fit itch.io's 200 MB limit
+- **What I learned:**
+  - State machines make AI behavior easier to reason about
+  - Squeezing a 3D game into a browser download
+
+### Stratos
+- **Summary:** A fast arena shooter with Quake-style movement and peer-to-peer multiplayer.
+- **Stats:** P2P · Multiplayer / Alpha · On hiatus
+- **What I built:**
+  - Sliding, vaulting and momentum-based movement
+  - Peer-to-peer co-op multiplayer
+  - A modular weapon system: new weapons don't need spawner changes
+- **How it came out:**
+  - A working alpha, with mechanics over polish
+  - On hiatus for now
+  - *P2P networking included!*
+- **What I learned:**
+  - Networking fundamentals and keeping movement in sync
+  - Keeping data, behavior and spawning separate makes adding things easy
+
+### Fair Role Distributor Discord Bot
+- **Summary:** A Discord bot that hands out roles fairly, so the same person doesn't get stuck with the role nobody wants every game.
+- **Stats:** 6 · Players per game / 4 · Things it weighs
+- **What I built:**
+  - React with emojis to say which roles you want
+  - A priority queue (a hand-rolled linked list) picks who gets what
+  - It weighs how long you've waited and how often you've had each role
+  - The poll cleans itself up when it's done
+- **How it came out:**
+  - Did its job for our group
+  - More than 6 people at once will probably break it
+  - *There's a full priority system!*
+- **What I learned:**
+  - "Fair" is a lot harder to define than "random"
+  - Working with the discord.js event and reaction APIs
 
 ## Constraints
 
-- Next.js App Router, Tailwind v4, PostHog. Mobile and Firefox are first-class targets (`DESIGN.md` §12).
-- Media is existing `/public/images` thumbnails and `.mp4` files. No new assets are required.
-- Sub pages are client-side navigations from cards using `router.push` (`ProjectPreviewCard`).
+- Next.js 16 App Router, React 19, Tailwind v4. Colors only as tokens (`DESIGN.md`).
+- Mobile and Firefox are first-class targets.
+- Reduced motion: header art draws one still frame, and nothing animates in.
+- Commit to the `homepage-redesign` branch; never push.
 
-## Approach (chosen)
+## Calls I made (check these while reading)
 
-**Designed project page.** Each sub page is data plus a shared layout component. The component renders:
+- The back link goes back in history, or falls back to `/`.
+- A new `sub_page_writeup_opened` analytics event.
+- Shaders drops the stat strip; Mouflon replaces the write-up with a contact note.
+- Shared facts come from `PROJECTS`, so a page can't disagree with the homepage.
+- Write-up headings step down to 20px and 17px.
 
-1. Back link ("← Projects") to `/#ProjectSection`.
-2. Title (`h1`, Outfit, `text-6xl` / `max-sm:text-4xl`, bold, `text-shadow-lg`).
-3. Summary line (`text-lg`, `text-primary-white-200`, `leading-relaxed`).
-4. Tech tags, colored by category (`DESIGN.md` §2.2).
-5. Link row: Live Project and/or Github, reusing `ProjectLinks`.
-6. Media grid: `SkeletonImage` / `SkeletonVideo`, 1 column below `md`, 2 at `md` and up, gap `gap-4`.
-7. Details: the project write-up, rendered as markdown in one prose container below the media.
+## Left to the builder
 
-Rejected alternative: keep the README view and only clean up the shared component. It keeps the repo-dump feel and leaves the inconsistency in the content.
+- Exact spacing within the `DESIGN.md` scale.
+- How the scene draw functions are sized for a header-height canvas (header only, not the full page).
+- Markdown component overrides for the write-up.
 
-## Design
+## Verification
 
-### Shared component: `app/components/project_page.tsx`
-
-```
-ProjectPage({
-  title: string;
-  summary: string;
-  technologies?: Technology[];
-  links?: { project_link?: string; github_link?: string };
-  media?: { kind: "image" | "video"; src: string; alt: string }[];
-  details?: string;          // markdown
-})
-```
-
-- Replaces `SubPage` and `readme_preview.tsx`. Both are deleted once no page imports them.
-- `details` renders through `ReactMarkdown` with `PreviewCardLink` for links, as now.
-- Details container: `bg-primary-blue-500`, `border-3 border-primary-blue-900`, `rounded-xl`, `p-6`, `prose prose-invert`. Prose text uses `primary-white-200`.
-- No `h-dvh`, no `overflow-y-auto` panels. The page scrolls normally.
-- Page wrapper: `max-w-7xl mx-auto px-4 py-16`, background inherits the `html` blue.
-
-### Shared technology data
-
-Move the `*_CARD` constants out of `app/page.tsx` into `app/src/technologies.ts`. Both the front page and the sub pages import them, so tag colors come from one place. Front-page output does not change.
-
-### Per-page content
-
-Each page file becomes data only:
-
-- `title`, `summary`, `technologies`, `links`, `media`, `details`.
-- Summary text is drawn from the front-page card description for that project.
-- `details` is the README text, with typos and broken markdown fixed. Content is not otherwise rewritten.
-
-### Shaders page
-
-- Summary: the front-page card description.
-- Details: the current paragraph, with the credits as a list. `<br />` tags are removed.
-- Media: the ten existing `.mp4` files, 2-column grid on `md` and up.
-
-### Motion, focus, and accessibility
-
-- Cards and links use `DESIGN.md` §8.3 scales and `duration-300`.
-- Links and the back link get a `focus-visible` ring (`primary-purple-500`).
-- Images keep descriptive `alt` text. Skeletons stay `aria-hidden`.
-- Tap targets are at least 44 px tall on mobile (`ProjectLinks` already uses `py-2`, so increase to `max-sm:py-3`).
-
-### Analytics
-
-- Link clicks reuse the existing `project_link_clicked` and `github_link_clicked` events.
-- The back link fires a new `back_to_projects_clicked` event, following the `snake_case` rule in `DESIGN.md` §10.
-
-### `DESIGN.md` changes
-
-- Add §15 "Sub pages": template structure, spacing, media rules, and content rules above.
-- Add a checklist item: new sub pages use `ProjectPage` and shared technology constants.
-- Mark the `SubPage` and `readme_preview` references as removed where they appear.
-
-## My calls (not confirmed by you)
-
-- Back link text is "← Projects" and it points to `/#ProjectSection`.
-- The details section sits below the media, not beside it.
-- Summaries reuse the front-page card descriptions word for word. Any change to wording needs your approval.
-- Technology constants move to `app/src/technologies.ts`.
-- Verification: `npm run build` must pass, and each page is checked at 360, 390, 768, and 1024 px with the `run` skill.
-
-## What's left to the builder
-
-- Exact spacing values within the `DESIGN.md` scale.
-- Markdown component overrides for headings and lists inside the details block.
-- Whether `SkeletonImage` gets a `fill` variant for the grid, or uses its existing `aspect-video` wrapper.
-
-## Approval
-
-Waiting on the user's approval of this document. Nothing is built until it is approved.
+- `bun test`, `bun x tsc --noEmit`, `bun run lint` (only the existing MediaSkeleton errors allowed), `bun run build`.
+- Screenshots of every sub page at 1440×900 and 390×844, and with reduced motion. Compare them with the prototype.
+- Check every element's computed font size against the type scale.
