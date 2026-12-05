@@ -9,7 +9,7 @@ export function TitleCard() {
 
     return (
         <>
-            <section id="TitleCard" className="flex flex-col font-(--font-large) items-center justify-center h-screen bg-linear-to-b from-transparent from-5% to-primary-blue-500 text-primary-white-100 text-shadow-lg cursor-default overflow-hidden">
+            <section id="TitleCard" className="flex flex-col font-(--font-large) items-center justify-center h-dvh bg-linear-to-b from-transparent from-5% to-surface-section text-hero-text cursor-default overflow-hidden">
                 <style>
 {`
 .shift-in {
@@ -30,7 +30,7 @@ export function TitleCard() {
                 <div className="shift-in">
                     <h1 className="flex justify-center text-center text-6xl max-sm:text-4xl font-bold">
                         Samuel&nbsp;
-                        <span className="hover:text-primary-purple-400 duration-300 select-none cursor-pointer"
+                        <button type="button" className="hover:underline underline-offset-4 duration-300 select-none cursor-pointer p-2 -m-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring"
                             onClick={() => {
                                 posthog.capture('name_scrambler_clicked');
 
@@ -63,15 +63,15 @@ export function TitleCard() {
                                     , 30);
                             }}>
                             {MacButtonText}
-                        </span>
+                        </button>
                         &nbsp;Klosky
                     </h1>
-                    <h2 className="flex justify-center text-center text-5xl max-sm:text-3xl my-5 font-semibold">Software Engineer</h2>
-                    <h2 className="flex justify-center text-center text-5xl max-sm:text-sm max-sm:space-x-1 space-x-5 flex-row text-primary-blue-50">
-                        <a target="_blank" href="https://www.linkedin.com/in/samuelklosky/" className="hover:text-primary-purple-400 duration-300 group flex items-center space-x-2" 
+                    <h2 className="flex justify-center text-center text-4xl max-sm:text-2xl my-5 font-medium text-hero-muted">Software Engineer</h2>
+                    <h2 className="flex justify-center text-center text-5xl max-sm:text-sm max-sm:space-x-1 space-x-5 flex-row text-hero-muted">
+                        <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/samuelklosky/" className="hover:underline underline-offset-4 duration-300 group flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring space-x-2" 
                             onClick={() => posthog.capture('social_link_clicked', { platform: 'linkedin', url: 'https://www.linkedin.com/in/samuelklosky/' })}
                             >
-                            <span className="flex flex-row text-3xl duration-900 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
+                            <span className="flex flex-row text-3xl duration-300 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
                                 <span className="delay-50">i</span>
                                 <span className="delay-60">n</span>
                                 <span className="delay-70">/</span>
@@ -97,10 +97,10 @@ export function TitleCard() {
                             />
                         </a>
                         
-                        <a target="_blank" href="mailto:macklosky21@gmail.com" className="hover:text-primary-purple-400 duration-300 group flex items-center" 
+                        <a target="_blank" rel="noopener noreferrer" href="mailto:macklosky21@gmail.com" className="hover:underline underline-offset-4 duration-300 group flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring" 
                             onClick={() => posthog.capture('social_link_clicked', { platform: 'email', url: 'mailto:macklosky21@gmail.com' })}
                             >
-                            <span className="flex flex-row text-3xl duration-900 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
+                            <span className="flex flex-row text-3xl duration-300 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
                                 <span className="delay-50">M</span>
                                 <span className="delay-60">a</span>
                                 <span className="delay-70">c</span>
@@ -118,9 +118,9 @@ export function TitleCard() {
                                 alt="Email Icon"
                                 width={64}
                                 height={64}
-                                className="w-[1em] h-[1em] max-sm:h-[3em] max-sm:w-[3em] inline-block delay-350 duration-500 group-hover:opacity-0 group-hover:w-0 group-hover:-translate-y-10 active:scale-105"
+                                className="w-[1em] h-[1em] max-sm:h-[3em] max-sm:w-[3em] inline-block delay-350 duration-300 group-hover:opacity-0 group-hover:w-0 group-hover:-translate-y-10 active:scale-105"
                             />
-                            <span className="flex flex-row text-3xl duration-900 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
+                            <span className="flex flex-row text-3xl duration-300 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
                                 <span className="delay-160">@</span>
                                 <span className="delay-170">g</span>
                                 <span className="delay-180">m</span>
@@ -134,7 +134,7 @@ export function TitleCard() {
                             </span>
                         </a>
                         
-                        <a target="_blank" href="https://github.com/macklosky211/" className="hover:text-primary-purple-400 duration-300 group flex items-center space-x-2" 
+                        <a target="_blank" rel="noopener noreferrer" href="https://github.com/macklosky211/" className="hover:underline underline-offset-4 duration-300 group flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring space-x-2" 
                             onClick={() => posthog.capture('social_link_clicked', { platform: 'github', url: 'https://github.com/macklosky211/' })}
                             >
                             <Image
@@ -144,7 +144,7 @@ export function TitleCard() {
                                 height={64}
                                 className="w-[1em] h-[1em] max-sm:h-[3em] max-sm:w-[3em] inline-block duration-300 hover:scale-110 active:scale-105"
                             />
-                            <span className="flex flex-row text-3xl duration-900 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
+                            <span className="flex flex-row text-3xl duration-300 overflow-hidden max-w-0 group-hover:max-w-xs max-sm:hidden transition-all ">
                                 <span className="delay-50">g</span>
                                 <span className="delay-60">i</span>
                                 <span className="delay-70">t</span>
@@ -168,8 +168,8 @@ export function TitleCard() {
                         <a
                             href="/pdfs/Samuel_Klosky_Resume.pdf" target="_self"
                             onClick={() => posthog.capture('resume_downloaded')}
-                            className="inline-block transition-all duration-300 hover:text-primary-purple-400
-                                px-6 py-2 border-2 border-primary-white-400 hover:border-primary-purple-400
+                            className="inline-block transition-all duration-300 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring
+                                px-6 py-2 border-2 border-hero-muted hover:border-accent
                                 hover:scale-105 rounded-sm active:scale-95"
                         >
                             RESUME
@@ -177,18 +177,19 @@ export function TitleCard() {
                     </h2>
                 </div>
                 <div className="shift-in absolute bottom-10">
-                    <div
-                        className="scroll-dramatic-grow-out flex flex-col items-center gap-3 duration-300 hover:text-primary-purple-400 hover:cursor-pointer hover:scale-105 group"
+                    <button
+                        type="button"
+                        className="flex flex-col items-center gap-3 duration-300 hover:underline underline-offset-4 hover:cursor-pointer hover:scale-105 active:scale-95 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring"
                         onClick={() => {
                             posthog.capture('scroll_to_projects_clicked');
                             document.getElementById("ProjectSection")?.scrollIntoView({ behavior: "smooth" });
                         }}
                         >
                         <span className="text-xl uppercase">See my projects</span>
-                        <div className="w-6 h-10 rounded-full border-2 border-primary-white-100 group-hover:border-primary-purple-400 flex justify-center pt-2 transition-colors duration-300">
-                            <div className="w-1 h-2 rounded-full bg-primary-white-100 group-hover:bg-primary-purple-400 animate-bounce transition-colors duration-300" />
-                        </div>
-                    </div>
+                        <span className="flex w-6 h-10 rounded-full border-2 border-hero-text group-hover:border-accent justify-center pt-2 transition-colors duration-300">
+                            <span className="block w-1 h-2 rounded-full bg-hero-text group-hover:bg-accent animate-bounce transition-colors duration-300" />
+                        </span>
+                    </button>
                 </div>
 
             </section>

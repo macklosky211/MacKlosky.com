@@ -5,9 +5,12 @@ type ProjectLinksProps = {
   project_name: string;
   project_link?: string;
   github_link?: string;
+  location?: "card" | "sub_page";
 }
 
-export function ProjectLinks({ project_name, project_link, github_link }: ProjectLinksProps) {
+const LINK_CLASS = "flex-1 bg-card-button hover:bg-card-button-hover text-card-button-text hover:scale-105 border-2 border-card-button font-semibold py-2 px-3 max-sm:py-3 rounded-md text-center shadow-md transition-all duration-300 active:scale-95 w-2/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring";
+
+export function ProjectLinks({ project_name, project_link, github_link, location = "card" }: ProjectLinksProps) {
   return (
     <div className="flex gap-2 text-base leading-7">
       {/* Live Project Link */}
@@ -16,12 +19,10 @@ export function ProjectLinks({ project_name, project_link, github_link }: Projec
           href={project_link}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 bg-primary-purple-400 hover:bg-primary-purple-300 text-primary-white-100 hover:scale-105
-            border border-primary-blue-900 font-semibold py-2 px-3 rounded-md text-center 
-            transition-all duration-300 active:scale-95 w-2/5"
+          className={LINK_CLASS}
           onClick={(e) => {
             e.stopPropagation();
-            posthog.capture('project_link_clicked', { project_name, url: project_link });
+            posthog.capture('project_link_clicked', { project_name, url: project_link, location });
           }}
           onMouseDown={(e) => e.stopPropagation()}
         >
@@ -35,12 +36,10 @@ export function ProjectLinks({ project_name, project_link, github_link }: Projec
           href={github_link}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 bg-primary-purple-400 hover:bg-primary-purple-300 text-primary-white-100 hover:scale-105
-            border border-primary-blue-900 font-semibold py-2 px-3 rounded-md text-center align-bottom
-            transition-all duration-300 active:scale-95 w-2/5"
+          className={LINK_CLASS}
           onClick={(e) => {
             e.stopPropagation();
-            posthog.capture('github_link_clicked', { project_name, url: github_link });
+            posthog.capture('github_link_clicked', { project_name, url: github_link, location });
           }}
           onMouseDown={(e) => e.stopPropagation()}
         >

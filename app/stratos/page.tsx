@@ -1,58 +1,53 @@
-
-
-import { SubPage } from "@/app/components/generic_sub_page";
+import { ProjectPage } from "@/app/components/project_page";
+import { GODOT_CARD, GDSCRIPT_CARD, BLENDER_CARD, GIT_CARD } from "@/app/src/technologies";
 
 export default function Main() {
   return (
-    <>
-      <SubPage
-        readme={{
-          link: "https://github.com/macklosky211/Stratos",
-          text: text
-        }}
-        images={["/images/Stratos_thumbnail.png"]}
-      />
-    </>
+    <ProjectPage
+      title="Stratos"
+      summary="A movement-based arena shooter featuring peer-to-peer multiplayer, built to explore fast traversal mechanics and networking fundamentals."
+      technologies={[GODOT_CARD, GDSCRIPT_CARD, BLENDER_CARD, GIT_CARD]}
+      links={{ github_link: "https://github.com/macklosky211/Stratos" }}
+      media={[{ kind: "image", src: "/images/Stratos_thumbnail.png", alt: "Stratos" }]}
+      details={details}
+    />
   );
 }
 
-const text = `
+const details = `
+## Multiplayer Arena FPS – Alpha
 
-  # Stratos
-  
-  ## Multiplayer Arena FPS – Alpha
-  
-  Stratos is a fast-paced multiplayer arena shooter inspired by games like Quake and Straftat, with a focus on advanced movement mechanics and extensible gameplay systems. The project was built as a gameplay and systems-focused prototype, emphasizing modular design, responsiveness, and multiplayer support.
-  
-  ## Features
-  
-  ### Advanced Player Movement
-   * High-speed arena movement inspired by classic FPS design
-   * Sliding and vaulting mechanics for fluid traversal
-   * Momentum-preserving movement tuned for competitive pacing
-  
-  ### Multiplayer (Co-op)
-   * P2P Networked multiplayer gameplay
-   * Player movement and combat systems built with multiplayer synchronization in mind
-  
-  ### Modular Weapon System
-   * Fully modular weapon architecture
-   * Weapon spawners are configurable to spawn any weapon type
-   * New weapons can be added without modifying spawner logic
-   * Clean separation between weapon behavior, data, and spawning logic
-  
-  ### Arena-Style Combat
-   * Fast weapon swaps and pickups
-   * Spawn-based weapon acquisition
-   * Designed for replayable, skill-driven combat encounters
-  
-  ## Project Status
-  
-  This project is in hiatus and the current alpha primarily serves as a gameplay systems and multiplayer prototype. Visual polish and content depth were intentionally deprioritized in favor of core mechanics, architecture, and iteration speed.
-  
-  ## Repository Notes
-  
-  * This repository contains the full game source code
-  * Assets and systems are organized to support rapid iteration
-  * Intended for portfolio and technical review purposes
-`
+Stratos is a fast-paced multiplayer arena shooter inspired by games like Quake and Straftat, with a focus on advanced movement mechanics and extensible gameplay systems. The project was built as a gameplay and systems-focused prototype, emphasizing modular design, responsiveness, and multiplayer support.
+
+## Features
+
+### Advanced Player Movement
+* High-speed arena movement inspired by classic FPS design
+* Sliding and vaulting mechanics for fluid traversal
+* Momentum-preserving movement tuned for competitive pacing
+
+### Multiplayer (Co-op)
+* P2P Networked multiplayer gameplay
+* Player movement and combat systems built with multiplayer synchronization in mind
+
+### Modular Weapon System
+* Fully modular weapon architecture
+* Weapon spawners are configurable to spawn any weapon type
+* New weapons can be added without modifying spawner logic
+* Clean separation between weapon behavior, data, and spawning logic
+
+### Arena-Style Combat
+* Fast weapon swaps and pickups
+* Spawn-based weapon acquisition
+* Designed for replayable, skill-driven combat encounters
+
+## Project Status
+
+This project is in hiatus and the current alpha primarily serves as a gameplay systems and multiplayer prototype. Visual polish and content depth were intentionally deprioritized in favor of core mechanics, architecture, and iteration speed.
+
+## Repository Notes
+
+* This repository contains the full game source code
+* Assets and systems are organized to support rapid iteration
+* Intended for portfolio and technical review purposes
+`;

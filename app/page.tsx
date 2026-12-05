@@ -1,11 +1,32 @@
 import { TitleCard } from "./src/TitleCard";
 import { PreviewCardLink, ProjectPreviewCard } from "./src/ProjectPreviewCard";
 import Footer from "./src/Footer";
+import { HomeAnalytics } from "./src/HomeAnalytics";
+import {
+  C_CARD,
+  JAVA_CARD,
+  GDSCRIPT_CARD,
+  JAVASCRIPT_CARD,
+  GLSL_CARD,
+  POSTGRES_CARD,
+  CLICKHOUSE_CARD,
+  B13_CARD,
+  BLENDER_CARD,
+  ADOBE_SUBSTANCE_CARD,
+  ASEPRITE_CARD,
+  LORE_CARD,
+  GIT_CARD,
+  ARDUINO_CARD,
+  DISCORD_CARD,
+  HYTALE_CARD,
+  GODOT_CARD,
+} from "./src/technologies";
 
 export default function Main() {
   return (
     <>
       <TitleCard />
+      <HomeAnalytics />
       <ProjectSection>
         <ProjectCards />
       </ProjectSection>
@@ -14,34 +35,6 @@ export default function Main() {
   );
 }
 
-/* Languages */
-const C_CARD = { name: "C", bg_color: "#4A6FA5", txt_color: "#eef7fa" };
-const JAVA_CARD = { name: "Java", bg_color: "#4A6FA5", txt_color: "#eef7fa" };
-const GDSCRIPT_CARD = { name: "GDscript", bg_color: "#4A6FA5", txt_color: "#eef7fa" };
-const JAVASCRIPT_CARD = { name: "JavaScript", bg_color: "#4A6FA5", txt_color: "#eef7fa" };
-const GLSL_CARD = { name: "GLSL", bg_color: "#4A6FA5", txt_color: "#eef7fa" }
-
-/* Databases / Tools */
-const POSTGRES_CARD = { name: "Postgres", bg_color: "#6A8F3D", txt_color: "#eef7fa" };
-const CLICKHOUSE_CARD = { name: "Clickhouse", bg_color: "#6A8F3D", txt_color: "#eef7fa" };
-
-/* Hardware */
-const B13_CARD = { name: "13B Renesis", bg_color: "#2F8F83", txt_color: "#eef7fa" };
-
-/* Tools */
-const BLENDER_CARD = { name: "Blender", bg_color: "#6B5B95", txt_color: "#eef7fa" };
-const ADOBE_SUBSTANCE_CARD = { name: "Adobe Substance Painter", bg_color: "#6B5B95", txt_color: "#eef7fa" };
-const ASEPRITE_CARD = { name: "Aseprite", bg_color: "#6B5B95", txt_color: "#eef7fa" };
-
-/* VCS */
-const LORE_CARD = { name: "Lore", bg_color: "#2f9c8a", txt_color: "#eef7fa" }
-const GIT_CARD = { name: "Git", bg_color: "#2f9c8a", txt_color: "#eef7fa" }
-
-/* Platforms / Libraries*/
-const ARDUINO_CARD = { name: "Arduino", bg_color: "#9C6B2F", txt_color: "#eef7fa" };
-const DISCORD_CARD = { name: "Discord.js", bg_color: "#9C6B2F", txt_color: "#eef7fa" };
-const HYTALE_CARD = { name: "Hytale", bg_color: "#9C6B2F", txt_color: "#eef7fa" };
-const GODOT_CARD = { name: "Godot", bg_color: "#9C6B2F", txt_color: "#eef7fa" };
 
 
 
@@ -52,16 +45,10 @@ type ProjectSectionProps = {
 
 
 export function ProjectSection({ children }: ProjectSectionProps) {
-  const mem = process.memoryUsage();
-  console.log({
-    heapUsed: `${Math.round(mem.heapUsed / 1024 / 1024)}MB`,
-    heapTotal: `${Math.round(mem.heapTotal / 1024 / 1024)}MB`,
-    rss: `${Math.round(mem.rss / 1024 / 1024)}MB`,
-  });
   return (
-    <section id="ProjectSection" className="w-full bg-primary-blue-500 text-primary-white-200 py-20">
+    <section id="ProjectSection" className="w-full bg-surface-section text-ink-body py-20">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-7xl font-bold text-center mb-16 text-primary-white-100 text-shadow-lg">Projects</h1>
+        <h1 className="text-6xl max-sm:text-4xl font-bold text-center mb-16 text-hero-text">Projects</h1>
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 justify-items-center">
           {children}
         </div>
@@ -98,7 +85,7 @@ export function ProjectCards() {
       />
       <ProjectPreviewCard
         project_name="Rotary Engine Compression Tester"
-        image_url="/images/RotaryCompressionTesterThumbnail.png"
+        image_url="/images/RotaryCompressionTester_thumbnail.png"
         technologies={[ARDUINO_CARD, C_CARD, B13_CARD, GIT_CARD]}
         github_link="https://github.com/macklosky211/rotary-compression-tester"
         sub_page_url="rotary_project"

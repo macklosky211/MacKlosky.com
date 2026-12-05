@@ -1,35 +1,55 @@
 @plugin "@tailwindcss/typography";
 @import "tailwindcss";
 
+/*
+ * THE ONLY PLACE COLORS ARE DEFINED.
+ * Components use these tokens (bg-surface-page, text-ink-body, ...).
+ * Tech tag colors use var(--color-tag-*) from technologies.ts.
+ * To retheme the site, change the values in this block only.
+ */
 @theme {
 
-    --color-primary-white-100: #eef7fa;
-    --color-primary-white-200: #ddeff5;
-    --color-primary-white-300: #cbe6ef;
-    --color-primary-white-400: #badeea;
-    --color-primary-white-500: #a9d6e5;
+    /* Surfaces: dusty blue page (mid tone so the white social icons stay visible) */
+    --color-surface-page: #7a98bb;
+    --color-surface-section: #9cb6d4;
+    --color-surface-media: #6a87a9;
 
-    --color-primary-blue-50: #a9d6e5ff;
-    --color-primary-blue-100: #89c2d9ff;
-    --color-primary-blue-200: #61a5c2ff;
-    --color-primary-blue-300: #468fafff;
-    --color-primary-blue-400: #2c7da0ff;
-    --color-primary-blue-500: #2a6f97ff;
-    --color-primary-blue-600: #014f86ff;
-    --color-primary-blue-700: #01497cff;
-    --color-primary-blue-800: #013a63ff;
-    --color-primary-blue-900: #012a4aff;
+    /* Project card: light tint of the page blue */
+    --color-surface-card: #708fcc;
+    --color-surface-card-end: #4b5c94;
+    --color-shadow-card: #1f3350;
 
-    --color-primary-purple-50: #faf5ff;
-    --color-primary-purple-100: #f3e8ff;
-    --color-primary-purple-200: #e9d5ff;
-    --color-primary-purple-300: #d8b4fe;
-    --color-primary-purple-400: #c084fc;
-    --color-primary-purple-500: #a855f7;
-    --color-primary-purple-600: #9333ea;
-    --color-primary-purple-700: #7c3aed;
-    --color-primary-purple-800: #6b21a8;
-    --color-primary-purple-900: #581c87;
+    /* Text on cards and sections (deep navy, AA on light blue) */
+    --color-ink-strong: #0e1a33;
+    --color-ink-body: #1b2d4d;
+    --color-ink-muted: #2c4166;
+
+    /* Text on the hero and page background (white, matches the white icons) */
+    --color-hero-text: #ffffff;
+    --color-hero-muted: #e6f4f2;
+
+    /* Lines */
+    --color-line: #4f6f96;
+    --color-line-soft: #a9c0dc;
+
+    /* Accent: pale blue fills, navy text, blue focus ring */
+    --color-accent: #bcd3ec;
+    --color-accent-hover: #d3e4f5;
+    --color-accent-text: #1d3557;
+    --color-accent-ring: #2d5f9e;
+
+    /* Project card buttons: solid dark navy with white text, so they stand out from the card */
+    --color-card-button: #4f7fb3;
+    --color-card-button-hover: #6b98c8;
+    --color-card-button-text: #ffffff;
+
+    /* Tech tag fills by category. Text is always ink-strong. */
+    --color-tag-languages: #4a68b0;
+    --color-tag-databases: #2a7f96;
+    --color-tag-hardware: #5a5aa8;
+    --color-tag-tools: #6a4fa6;
+    --color-tag-vcs: #2c8c8c;
+    --color-tag-platforms: #3f7fc0;
 
 }
 
@@ -80,7 +100,7 @@
 
 html {
     scroll-behavior: smooth;
-    background-color: var(--color-primary-blue-300);
+    background-color: var(--color-surface-page);
     font-family: var(--font-para), var(--font-mono), var(--font-large), sans-serif !important;
 }
 
@@ -89,4 +109,10 @@ body {
     margin: 0;
     display: block;
     overflow-x: hidden;
+}
+
+@utility card-border {
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--color-line);
 }
