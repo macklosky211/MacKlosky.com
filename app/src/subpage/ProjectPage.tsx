@@ -35,7 +35,6 @@ export function ProjectPage({ id }: { id: string }) {
   const project = getProject(id);
   const content = SUB_PAGES[id];
   const scene = project.highlight?.scene;
-  const skin = scene ? SCENES[scene] : undefined;
   const year = project.date.slice(0, 4);
   const name = project.name;
   const openedWriteup = useRef(false);
