@@ -1,7 +1,8 @@
 /* Highlight scenes. Colors come from the --color-scene-* tokens in app/globals.css. */
 
 .scene {
-  position: relative; height: 100vh; height: 100dvh; overflow: hidden;
+  /* At least one screen; grows when content needs more (short laptops, landscape phones). The soft snap handles tall scenes. */
+  position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden;
   display: flex; align-items: center; justify-content: center; padding: 6vw; color: #fff;
 }
 .wrap {
@@ -88,12 +89,14 @@
 .dots i { width: 8px; height: 8px; border-radius: 99px; background: #ffffff55; transition: all .3s; }
 .dots i.on { height: 26px; background: #fff; }
 
-@media (max-width: 767px) {
-  .scene { height: auto; min-height: 100dvh; padding: 72px 20px; }
+/* Phones, and short screens such as landscape phones: stack text over media. */
+@media (max-width: 767px), (max-height: 600px) {
+  .scene { padding: 72px 20px; }
   .wrap { grid-template-columns: 1fr; gap: 32px; }
   .flip .wrap > :first-child { order: 0; }
-  .taped { margin: 0 auto; width: 80%; }
+  .taped { margin: 0 auto; width: 80%; max-width: 420px; }
   .frame { margin-top: 0; }
+  .frame, .win { width: 100%; max-width: 520px; justify-self: center; }
   .panel { padding: 22px 20px; }
   .dots { display: none; }
 }

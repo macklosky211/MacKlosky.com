@@ -1,6 +1,6 @@
 import { DUSK as C } from "../palette";
 import { generateIsland, hash } from "../geometry";
-import { type DrawFn, NARROW } from "./types";
+import { type DrawFn, isCompact } from "./types";
 
 const N = 22;
 const ISLAND = generateIsland(N);
@@ -22,7 +22,7 @@ function column(ctx: CanvasRenderingContext2D, X: number, Y: number, s: number, 
 
 /** Floating voxel island at dusk with a loot chest and a soft gold beam. */
 export const drawIsland: DrawFn = (ctx, w, h, t) => {
-  const narrow = w < NARROW;
+  const narrow = isCompact(w);
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, C.sky[0]); sky.addColorStop(0.6, C.sky[1]); sky.addColorStop(1, C.sky[2]);
   ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);

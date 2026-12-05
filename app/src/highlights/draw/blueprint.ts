@@ -1,6 +1,6 @@
 import { BLUEPRINT as C } from "../palette";
 import { housingPoint, rotorApexes } from "../geometry";
-import { type DrawFn, NARROW, monoFont } from "./types";
+import { type DrawFn, isCompact, monoFont } from "./types";
 
 /** Blueprint grid with a Wankel rotor turning inside its epitrochoid housing. */
 export const drawBlueprint: DrawFn = (ctx, w, h, t, state) => {
@@ -10,7 +10,7 @@ export const drawBlueprint: DrawFn = (ctx, w, h, t, state) => {
   for (let y = 0; y < h; y += 20) { ctx.strokeStyle = y % 100 ? C.gridMinor : C.gridMajor; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
   // On phones the text fills the scene, so the rotor sits large and faint behind it, without callouts.
-  const narrow = w < NARROW, cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.5 : h * 0.38;
+  const narrow = isCompact(w), cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.5 : h * 0.38;
   const R = Math.min(w, h) * (narrow ? 0.36 : 0.24), e = R * 0.15;
   ctx.save();
   if (narrow) ctx.globalAlpha = 0.3;

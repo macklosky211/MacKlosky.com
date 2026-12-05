@@ -1,48 +1,94 @@
 import { describe, expect, test } from "bun:test";
-import { chooseSnapTarget } from "./softSnap";
+import { chooseSnapTarget, createSoftSnap, type SceneRect } from "./softSnap";
 
 // Viewport 1000px; hero + three highlights, each one screen tall, stacked.
 const H = 1000;
-const tops = (s: number) => [-s, 1000 - s, 2000 - s, 3000 - s];
+const rects = (s: number, heights = [1000, 1000, 1000, 1000]): SceneRect[] => {
+  let y = 0;
+  return heights.map((h) => { const r = { top: y - s, height: h }; y += h; return r; });
+};
+const tops = (s: number) => rects(s);
 
-describe("chooseSnapTarget", () => {
-  test("above the hero top: no snap", () => {
-    expect(chooseSnapTarget(tops(-50), H, 1)).toBeNull();
+describe("chooseSnapTarget (one-screen scenes)", () => {
+  test("above the hero top: no snap", () => expect(chooseSnapTarget(tops(-50), H, 1)).toBeNull());
+  test("scrolling down past 20% commits to the next scene", () => expect(chooseSnapTarget(tops(1250), H, 1)).toBe(750));
+  test("scrolling down under 20% stays on the current scene", () => expect(chooseSnapTarget(tops(1150), H, 1)).toBe(-150));
+  test("scrolling up under 80% returns to the upper scene", () => expect(chooseSnapTarget(tops(1750), H, -1)).toBe(-750));
+  test("scrolling up over 80% stays on the lower scene", () => expect(chooseSnapTarget(tops(1850), H, -1)).toBe(150));
+  test("just past the last scene going down snaps back", () => expect(chooseSnapTarget(tops(3300), H, 1)).toBe(-300));
+  test("further past the last scene going down is free", () => expect(chooseSnapTarget(tops(3400), H, 1)).toBeNull());
+  test("scrolling up from the timeline snaps once more than half the last scene shows", () => expect(chooseSnapTarget(tops(3450), H, -1)).toBe(-450));
+  test("scrolling up from the timeline is free while less than half shows", () => expect(chooseSnapTarget(tops(3600), H, -1)).toBeNull());
+  test("already aligned: no snap", () => expect(chooseSnapTarget(tops(2001), H, 1)).toBeNull());
+});
+
+describe("chooseSnapTarget (scenes taller than the screen, e.g. phones)", () => {
+  // hero 1000, highlight 1 is 1400 tall (spans 1000..2400), highlight 2 at 2400.
+  const tall = (s: number) => rects(s, [1000, 1400, 1000, 1000]);
+  test("inside a tall scene with no other scene on screen: no snap", () => {
+    expect(chooseSnapTarget(tall(1250), H, 1)).toBeNull();
+    expect(chooseSnapTarget(tall(1390), H, -1)).toBeNull();
   });
-
-  test("scrolling down past 20% commits to the next scene", () => {
-    expect(chooseSnapTarget(tops(1250), H, 1)).toBe(750);
+  test("bottom of a tall scene with the next under 20% in, going down: align the tall scene's bottom", () => {
+    expect(chooseSnapTarget(tall(1550), H, 1)).toBe(-150);
   });
-
-  test("scrolling down under 20% stays on the current scene", () => {
-    expect(chooseSnapTarget(tops(1150), H, 1)).toBe(-150);
+  test("next scene more than 20% in, going down: snap to the next scene", () => {
+    expect(chooseSnapTarget(tall(1650), H, 1)).toBe(750);
   });
-
-  test("scrolling up under 80% returns to the upper scene", () => {
-    expect(chooseSnapTarget(tops(1750), H, -1)).toBe(-750);
+  test("going up into a tall scene: align its bottom, not its top", () => {
+    expect(chooseSnapTarget(tall(1700), H, -1)).toBe(-300);
   });
+});
 
-  test("scrolling up over 80% stays on the lower scene", () => {
-    expect(chooseSnapTarget(tops(1850), H, -1)).toBe(150);
+/** Fake browser for the controller: manual timers and frames. */
+function fakeEnv(scroll = 1000) {
+  let y = scroll, timers: (() => void)[] = [], frames: ((t: number) => void)[] = [], clock = 0;
+  const env = {
+    getRects: () => rects(y), viewportH: () => H, scrollY: () => y,
+    scrollTo: (v: number) => { y = v; }, now: () => clock,
+    raf: (cb: (t: number) => void) => frames.push(cb), cancelRaf: () => { frames = []; },
+    setTimeout: (cb: () => void) => timers.push(cb), clearTimeout: () => { timers = []; },
+  };
+  const flush = () => {
+    const t = timers; timers = []; t.forEach((cb) => cb());
+    for (let i = 0; i < 100 && frames.length; i++) { clock += 50; const f = frames; frames = []; f.forEach((cb) => cb(clock)); }
+  };
+  return { env, flush, set: (v: number) => { y = v; }, get y() { return y; } };
+}
+
+describe("createSoftSnap controller", () => {
+  test("snaps after scrolling settles", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    f.set(1250); snap.onScroll(); f.flush();
+    expect(f.y).toBe(2000);
   });
-
-  test("just past the last scene going down snaps back", () => {
-    expect(chooseSnapTarget(tops(3300), H, 1)).toBe(-300);
+  test("does not arm while a finger is on the screen; snaps after lift", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onTouchStart(); f.set(1250); snap.onScroll(); f.flush();
+    expect(f.y).toBe(1250);
+    snap.onTouchEnd(); f.flush();
+    expect(f.y).toBe(2000);
   });
-
-  test("further past the last scene going down is free", () => {
-    expect(chooseSnapTarget(tops(3400), H, 1)).toBeNull();
+  test("a touchmove cancels a snap in progress", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    f.set(1250); snap.onScroll();
+    snap.onTouchMove(); f.flush();
+    expect(f.y).toBe(1250);
   });
-
-  test("scrolling up from the timeline snaps once more than half the last scene shows", () => {
-    expect(chooseSnapTarget(tops(3450), H, -1)).toBe(-450);
+  test("arrow keys scroll freely without being undone", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onKey("ArrowDown"); f.set(1040); snap.onScroll(); f.flush();
+    expect(f.y).toBe(1040);
   });
-
-  test("scrolling up from the timeline is free while less than half shows", () => {
-    expect(chooseSnapTarget(tops(3600), H, -1)).toBeNull();
+  test("after arrow keys, the next wheel scroll snaps again", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onKey("ArrowDown"); f.set(1040); snap.onScroll(); f.flush();
+    snap.onWheel(); f.set(1250); snap.onScroll(); f.flush();
+    expect(f.y).toBe(2000);
   });
-
-  test("already aligned: no snap", () => {
-    expect(chooseSnapTarget(tops(2001), H, 1)).toBeNull();
+  test("Page Down still ends aligned", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onKey("PageDown"); f.set(1875); snap.onScroll(); f.flush();
+    expect(f.y).toBe(2000);
   });
 });
