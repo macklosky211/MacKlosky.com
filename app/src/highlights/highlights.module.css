@@ -11,6 +11,9 @@
 }
 .flip .wrap > :first-child { order: 2; }
 .title { font-size: clamp(36px, 5.2vw, 72px); line-height: 1; font-weight: 800; margin: 12px 0 16px; }
+/* The title is also a link to the sub page; it looks exactly like plain text. */
+.titleLink { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
+.titleLink:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 .desc { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; max-width: 44ch; }
 .stat { display: flex; align-items: baseline; gap: 12px; margin: 20px 0; }
 .stat b { font-family: var(--font-large), sans-serif; font-size: clamp(44px, 5vw, 70px); font-weight: 800; }
