@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { chooseSnapTarget, createSoftSnap, type SceneRect } from "./softSnap";
+import { chooseSnapTarget, createSoftSnap, isNotchedWheel, type SceneRect } from "./softSnap";
 
 // Viewport 1000px; hero + three highlights, each one screen tall, stacked.
 const H = 1000;
@@ -42,18 +42,18 @@ describe("chooseSnapTarget (scenes taller than the screen, e.g. phones)", () => 
 
 /** Fake browser for the controller: manual timers and frames. */
 function fakeEnv(scroll = 1000) {
-  let y = scroll, timers: (() => void)[] = [], frames: ((t: number) => void)[] = [], clock = 0;
+  let lastMs = 0, y = scroll, timers: (() => void)[] = [], frames: ((t: number) => void)[] = [], clock = 0;
   const env = {
     getRects: () => rects(y), viewportH: () => H, scrollY: () => y,
     scrollTo: (v: number) => { y = v; }, now: () => clock,
     raf: (cb: (t: number) => void) => frames.push(cb), cancelRaf: () => { frames = []; },
-    setTimeout: (cb: () => void) => timers.push(cb), clearTimeout: () => { timers = []; },
+    setTimeout: (cb: () => void, ms: number) => { lastMs = ms; return timers.push(cb); }, clearTimeout: () => { timers = []; },
   };
   const flush = () => {
     const t = timers; timers = []; t.forEach((cb) => cb());
     for (let i = 0; i < 100 && frames.length; i++) { clock += 50; const f = frames; frames = []; f.forEach((cb) => cb(clock)); }
   };
-  return { env, flush, set: (v: number) => { y = v; }, get y() { return y; } };
+  return { env, flush, set: (v: number) => { y = v; }, get y() { return y; }, get lastMs() { return lastMs; } };
 }
 
 describe("createSoftSnap controller", () => {
@@ -111,5 +111,40 @@ describe("createSoftSnap controller", () => {
     const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
     snap.onKey("PageDown"); f.set(1875); snap.onScroll(); f.flush();
     expect(f.y).toBe(2000);
+  });
+});
+
+describe("notched mouse wheels (one jump per click) get a gentler snap", () => {
+  test("detects a notched wheel and a smooth one", () => {
+    expect(isNotchedWheel({ deltaMode: 1, deltaY: 3 })).toBe(true);               // Firefox, lines
+    expect(isNotchedWheel({ deltaMode: 0, deltaY: 100, wheelDeltaY: -120 })).toBe(true); // Chrome/Edge mouse
+    expect(isNotchedWheel({ deltaMode: 0, deltaY: 4.5, wheelDeltaY: -9 })).toBe(false);  // trackpad
+    expect(isNotchedWheel({ deltaMode: 0, deltaY: 2 })).toBe(false);                     // smooth wheel, no legacy field
+  });
+  test("waits for the wheel to stop (not just a gap between clicks) before snapping", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onWheel(true); f.set(1100); snap.onScroll();
+    expect(f.lastMs).toBeGreaterThanOrEqual(400);
+  });
+  test("never pulls back against the direction you scrolled", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onWheel(true); f.set(1150); snap.onScroll(); f.flush();
+    expect(f.y).toBe(1150);
+  });
+  test("a couple of clicks into the next scene: left where you stopped", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onWheel(true); f.set(1300); snap.onScroll(); f.flush();
+    expect(f.y).toBe(1300);
+  });
+  test("past halfway: finishes the move onto the next scene", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onWheel(true); f.set(1600); snap.onScroll(); f.flush();
+    expect(f.y).toBe(2000);
+  });
+  test("a trackpad keeps the quick snap", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onWheel(false); f.set(1150); snap.onScroll();
+    expect(f.lastMs).toBeLessThan(100);
+    f.flush(); expect(f.y).toBe(1000);
   });
 });

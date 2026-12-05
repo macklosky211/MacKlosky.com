@@ -2,6 +2,8 @@
 import { useEffect, type RefObject } from "react";
 
 const SETTLE_MS = 70;
+/** A notched wheel scrolls in jumps with gaps between clicks; wait until it has really stopped. */
+const NOTCHED_SETTLE_MS = 450;
 const ARROW_KEYS = new Set(["ArrowUp", "ArrowDown"]);
 const PROGRAMMATIC_EVENT = "softsnap:programmatic";
 
@@ -14,6 +16,16 @@ export function smoothScrollToElement(el: HTMLElement | null): void {
   const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
   window.dispatchEvent(new CustomEvent(PROGRAMMATIC_EVENT, { detail: top }));
   window.scrollTo({ top, behavior: "smooth" });
+}
+
+/**
+ * True for a mouse wheel that scrolls in clicks (one jump per notch), false for trackpads and smooth wheels.
+ * Firefox reports lines (deltaMode 1); Chromium keeps the legacy wheelDeltaY at multiples of 120 per notch.
+ */
+export function isNotchedWheel(e: { deltaMode: number; deltaY: number; wheelDeltaY?: number }): boolean {
+  if (e.deltaMode !== 0) return true;
+  if (e.wheelDeltaY) return Math.abs(e.wheelDeltaY) % 120 === 0;
+  return Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY);
 }
 
 export type SceneRect = { top: number; height: number };
@@ -58,9 +70,10 @@ export type SnapEnv = {
 /**
  * The soft-snap state machine, independent of the DOM so it can be tested.
  * Never arms while a finger is down; arrow keys scroll freely until the next wheel, touch or click.
+ * After a notched mouse wheel it waits longer, never pulls back, and only finishes a move that is past halfway.
  */
 export function createSoftSnap(env: SnapEnv) {
-  let snapping = false, frame = 0, timer: unknown, touching = false, keyFree = false;
+  let snapping = false, frame = 0, timer: unknown, touching = false, keyFree = false, notched = false;
   let heading: number | null = null; // target of a button-driven scroll in progress
   let lastY = env.scrollY(), dir: 1 | -1 = 1;
 
@@ -89,8 +102,11 @@ export function createSoftSnap(env: SnapEnv) {
       const rects = env.getRects();
       if (!rects) return;
       const delta = chooseSnapTarget(rects, env.viewportH(), dir);
-      if (delta !== null) easeBy(delta);
-    }, SETTLE_MS);
+      if (delta === null) return;
+      // Wheel clicks: never pull back, and only finish a move that is already more than half done.
+      if (notched && (Math.sign(delta) !== dir || Math.abs(delta) > env.viewportH() / 2)) return;
+      easeBy(delta);
+    }, notched ? NOTCHED_SETTLE_MS : SETTLE_MS);
   };
 
   return {
@@ -101,8 +117,8 @@ export function createSoftSnap(env: SnapEnv) {
     },
     onProgrammaticScroll(target: number) { cancel(); disarm(); heading = target; },
     onKey(key: string) { cancel(); heading = null; keyFree = ARROW_KEYS.has(key); },
-    onWheel() { cancel(); heading = null; keyFree = false; },
-    onTouchStart() { cancel(); disarm(); heading = null; touching = true; keyFree = false; },
+    onWheel(isNotched = false) { cancel(); heading = null; keyFree = false; notched = isNotched; },
+    onTouchStart() { cancel(); disarm(); heading = null; touching = true; keyFree = false; notched = false; },
     onTouchMove() { cancel(); disarm(); touching = true; },
     onTouchEnd() { touching = false; arm(); },
     dispose() { cancel(); disarm(); },
@@ -131,9 +147,11 @@ export function useSoftSnap(targets: RefObject<HTMLElement | null>[]): void {
     });
 
     const onKey = (e: KeyboardEvent) => snap.onKey(e.key);
+    const onWheel = (e: Event) => snap.onWheel(isNotchedWheel(e as WheelEvent & { wheelDeltaY?: number }));
+    const onMouseDown = () => snap.onWheel();
     const onProgrammatic = (e: Event) => snap.onProgrammaticScroll((e as CustomEvent<number>).detail);
     const listeners: [string, EventListener][] = [
-      ["scroll", snap.onScroll], ["wheel", snap.onWheel], ["mousedown", snap.onWheel],
+      ["scroll", snap.onScroll], ["wheel", onWheel], ["mousedown", onMouseDown],
       ["touchstart", snap.onTouchStart], ["touchmove", snap.onTouchMove],
       ["touchend", snap.onTouchEnd], ["touchcancel", snap.onTouchEnd], ["keydown", onKey as EventListener],
       [PROGRAMMATIC_EVENT, onProgrammatic],
