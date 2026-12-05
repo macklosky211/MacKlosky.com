@@ -74,8 +74,8 @@ export const PROJECTS: Project[] = [
       order: 1,
       scene: "blueprint",
       kicker: "DWG 01 — HARDWARE / ARDUINO + C",
-      // placeholder readings: confirm with Mac
-      stat: { kind: "faces", faces: [{ label: "FACE 1", value: "98" }, { label: "FACE 2", value: "101" }, { label: "FACE 3", value: "62", bad: true }] },
+      // Mac's readings: under 60 PSI is basically a non-working rotary, so every face is bad.
+      stat: { kind: "faces", faces: [{ label: "FACE 1", value: "54.7", bad: true }, { label: "FACE 2", value: "53.7", bad: true }, { label: "FACE 3", value: "58.6", bad: true }] },
     },
   },
   {
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     date: "2025", // placeholder year: confirm with Mac
     media: { kind: "image", src: "/images/Mouflon_thumbnail.png" },
     technologies: [HYTALE_CARD, JAVA_CARD, POSTGRES_CARD, CLICKHOUSE_CARD, GIT_CARD],
-    links: {},
+    links: { subPage: "/mouflon" },
     description: (
       <span>
         A full-stack SaaS platform built to collect, store, and visualize telemetry
@@ -163,6 +163,13 @@ export const PROJECTS: Project[] = [
     tagline: "There's a full priority system!",
   },
 ];
+
+/** The project with this id; throws for an unknown id so a typo fails loudly. */
+export function getProject(id: string): Project {
+  const project = PROJECTS.find((p) => p.id === id);
+  if (!project) throw new Error(`Unknown project: ${id}`);
+  return project;
+}
 
 export function getHighlights(projects: Project[]): Project[] {
   return projects.filter((p) => p.highlight).sort((a, b) => a.highlight!.order - b.highlight!.order);

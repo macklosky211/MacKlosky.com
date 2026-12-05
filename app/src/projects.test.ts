@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { PROJECTS, getHighlights, groupByYear, type Project } from "./projects";
+import { PROJECTS, getHighlights, getProject, groupByYear, type Project } from "./projects";
 
 const byId = (id: string) => PROJECTS.find((p) => p.id === id)!;
 
@@ -34,19 +34,20 @@ describe("PROJECTS data", () => {
     for (const p of PROJECTS) if (p.links.subPage) expect(p.links.subPage.startsWith("/")).toBe(true);
   });
 
-  test("mouflon has no sub page yet", () => {
-    expect(byId("mouflon").links.subPage).toBeUndefined();
-  });
-
-  test("rotary stat lists three faces with exactly one bad", () => {
-    const stat = byId("rotary").highlight!.stat;
-    expect(stat.kind).toBe("faces");
-    if (stat.kind !== "faces") return;
-    expect(stat.faces).toHaveLength(3);
-    expect(stat.faces.filter((f) => f.bad)).toHaveLength(1);
-  });
-
   test("hytale-mods stat counts to 500+ users", () => {
     expect(byId("hytale-mods").highlight!.stat).toEqual({ kind: "count", to: 500, suffix: "+", label: "users!" });
   });
+});
+
+describe("sub page data", () => {
+  test("rotary readings are Mac's real numbers, all flagged bad", () => {
+    const s = byId("rotary").highlight!.stat;
+    expect(s.kind).toBe("faces");
+    if (s.kind === "faces") {
+      expect(s.faces.map((f) => f.value)).toEqual(["54.7", "53.7", "58.6"]);
+      expect(s.faces.every((f) => f.bad)).toBe(true);
+    }
+  });
+  test("mouflon links to its sub page", () => expect(byId("mouflon").links.subPage).toBe("/mouflon"));
+  test("getProject throws on an unknown id", () => expect(() => getProject("nope")).toThrow("Unknown project: nope"));
 });
