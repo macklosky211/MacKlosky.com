@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { PROJECTS, groupByYear } from "../projects";
+import { PROJECTS, groupByYear, type Category } from "../projects";
+import { categoryAt, lineGradient, type LineNode } from "./lineColors";
 import { TimelineCard } from "./TimelineCard";
 import { useRevealOnce } from "./useRevealOnce";
 import styles from "./timeline.module.css";
@@ -20,18 +21,35 @@ export function Timeline() {
   const comet = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let nodes: LineNode[] = [];
+    // Where each card's node sits on the line, so the line can take that card's color right there.
+    const measure = () => {
+      const t = track.current;
+      if (!t || !fill.current) return;
+      const top = t.getBoundingClientRect().top;
+      nodes = [...t.querySelectorAll<HTMLElement>("[data-cat]")].map((entry) => {
+        const n = entry.querySelector("[data-node]")!.getBoundingClientRect();
+        return { y: n.top + n.height / 2 - top, cat: entry.dataset.cat as Category };
+      });
+      fill.current.style.backgroundImage = lineGradient(nodes);
+      update();
+    };
     const update = () => {
       const r = track.current?.getBoundingClientRect();
       if (!r || !fill.current || !comet.current) return;
       const p = Math.max(0, Math.min(1, (window.innerHeight / 2 - r.top) / r.height));
-      fill.current.style.transform = `scaleY(${p})`;
+      // Reveal the line instead of stretching it, so its colors stay put next to their cards.
+      fill.current.style.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`;
       comet.current.style.top = `${p * r.height}px`;
       comet.current.style.opacity = p > 0 && p < 1 ? "1" : "0";
+      const cat = categoryAt(nodes, p * r.height);
+      if (cat) comet.current.style.setProperty("--c", `var(--color-cat-${cat})`);
     };
-    update();
+    measure();
+    const resize = new ResizeObserver(measure);
+    if (track.current) resize.observe(track.current);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    return () => { resize.disconnect(); window.removeEventListener("scroll", update); };
   }, []);
 
   let index = 0;

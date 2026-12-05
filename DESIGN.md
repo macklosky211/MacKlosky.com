@@ -196,7 +196,7 @@ Three full-screen scenes, in this order: Rotary tester (blueprint), Mouflon.dev 
 ### 6.6 Timeline (`app/src/timeline/`)
 
 - Newest first, grouped by year. Each year has a pill on the line and a huge outlined year that stays pinned behind its cards.
-- A line fills with the category gradient as you scroll, led by a soft glowing point.
+- A line fills as you scroll, led by a soft glowing point. Each stretch of the line takes the category color of the card beside it, blending between neighbouring cards (`lineColors.ts`); the line is revealed with `clip-path`, never stretched, so colors stay next to their cards. The glow takes the color of the last card it passed.
 - Each card has a category node on the line (`CAR`, `▶`, `</>`, `HW`) and a short connector.
 - Motion: cards fade and slide 40px in from their side, media wipes open from the line, hover lifts 6px with a category outline. No rotation, parallax or pulse rings.
 - The card title links to the sub page; clicking the card does too. Live/GitHub buttons (`ProjectLinks`) and tech tags stay on the card.

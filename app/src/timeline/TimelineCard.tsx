@@ -34,8 +34,8 @@ export function TimelineCard({ project, side }: { project: Project; side: "l" | 
   };
 
   return (
-    <div ref={ref} className={`${styles.entry} ${styles[side]} ${styles[project.category]} ${shown ? styles.in : ""}`}>
-      <span className={styles.node} aria-hidden="true">{CATEGORY_GLYPH[project.category]}</span>
+    <div ref={ref} data-cat={project.category} className={`${styles.entry} ${styles[side]} ${styles[project.category]} ${shown ? styles.in : ""}`}>
+      <span className={styles.node} data-node="" aria-hidden="true">{CATEGORY_GLYPH[project.category]}</span>
       <article className={`${styles.card} ${links.subPage ? styles.clickable : ""}`} onClick={openSubPage}>
         <div className={styles.media}>
           {!media && <div className={styles.soon}>photos coming soon</div>}
