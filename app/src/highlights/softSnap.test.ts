@@ -62,12 +62,14 @@ describe("createSoftSnap controller", () => {
     f.set(1250); snap.onScroll(); f.flush();
     expect(f.y).toBe(2000);
   });
-  test("does not arm while a finger is on the screen; snaps after lift", () => {
+  test("touch scrolling is never snapped: not while the finger is down, after lift, or during momentum", () => {
     const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
     snap.onTouchStart(); f.set(1250); snap.onScroll(); f.flush();
     expect(f.y).toBe(1250);
     snap.onTouchEnd(); f.flush();
-    expect(f.y).toBe(2000);
+    expect(f.y).toBe(1250);
+    f.set(1150); snap.onScroll(); f.flush(); // momentum keeps scrolling after lift
+    expect(f.y).toBe(1150);
   });
   test("a touchmove cancels a snap in progress", () => {
     const f = fakeEnv(1000); const snap = createSoftSnap(f.env);

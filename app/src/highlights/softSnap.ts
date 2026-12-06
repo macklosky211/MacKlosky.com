@@ -69,11 +69,11 @@ export type SnapEnv = {
 
 /**
  * The soft-snap state machine, independent of the DOM so it can be tested.
- * Never arms while a finger is down; arrow keys scroll freely until the next wheel, touch or click.
+ * Touch scrolling is never snapped (it fought flicks and momentum on phones); arrow keys scroll freely until the next wheel or click.
  * After a notched mouse wheel it waits longer, never pulls back, and only finishes a move that is past halfway.
  */
 export function createSoftSnap(env: SnapEnv) {
-  let snapping = false, frame = 0, timer: unknown, touching = false, keyFree = false, notched = false;
+  let snapping = false, frame = 0, timer: unknown, touched = false, keyFree = false, notched = false;
   let heading: number | null = null; // target of a button-driven scroll in progress
   let lastY = env.scrollY(), dir: 1 | -1 = 1;
 
@@ -97,7 +97,7 @@ export function createSoftSnap(env: SnapEnv) {
     disarm();
     if (heading !== null && Math.abs(env.scrollY() - heading) <= 2) heading = null; // arrived: nothing to snap
     else if (heading !== null) return;
-    if (touching || keyFree || snapping) return;
+    if (touched || keyFree || snapping) return;
     timer = env.setTimeout(() => {
       const rects = env.getRects();
       if (!rects) return;
@@ -118,9 +118,9 @@ export function createSoftSnap(env: SnapEnv) {
     onProgrammaticScroll(target: number) { cancel(); disarm(); heading = target; },
     onKey(key: string) { cancel(); heading = null; keyFree = ARROW_KEYS.has(key); },
     onWheel(isNotched = false) { cancel(); heading = null; keyFree = false; notched = isNotched; },
-    onTouchStart() { cancel(); disarm(); heading = null; touching = true; keyFree = false; notched = false; },
-    onTouchMove() { cancel(); disarm(); touching = true; },
-    onTouchEnd() { touching = false; arm(); },
+    onTouchStart() { cancel(); disarm(); heading = null; touched = true; },
+    onTouchMove() { cancel(); disarm(); touched = true; },
+    onTouchEnd() { cancel(); disarm(); },
     dispose() { cancel(); disarm(); },
   };
 }
@@ -129,6 +129,8 @@ export function createSoftSnap(env: SnapEnv) {
 export function useSoftSnap(targets: RefObject<HTMLElement | null>[]): void {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Phones and tablets: no snap at all; it fought flicks and momentum scrolling.
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
 
     const snap = createSoftSnap({
       getRects: () => {
