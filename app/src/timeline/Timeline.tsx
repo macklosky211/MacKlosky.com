@@ -14,7 +14,7 @@ function YearPill({ year }: { year: number }) {
   return <div ref={ref} className={`${styles.year} ${shown ? styles.in : ""}`}><span>{year}</span></div>;
 }
 
-/** "Everything else I've made": every project, newest first, grouped by year along a scroll-filled line. */
+/** "Everything I've made": every project, newest first, grouped by year along a scroll-filled line. */
 export function Timeline() {
   const track = useRef<HTMLDivElement>(null);
   const fill = useRef<HTMLDivElement>(null);
@@ -55,7 +55,7 @@ export function Timeline() {
   let index = 0;
   return (
     <section id="Timeline" className={styles.tl} aria-labelledby="timeline-title">
-      <h2 id="timeline-title" className={styles.title}>Everything else I&apos;ve made</h2>
+      <h2 id="timeline-title" className={styles.title}>Everything I&apos;ve made</h2>
       <p className={styles.sub}>Newest first. Software, games, cars, whatever I was into that month.</p>
       <div ref={track} className={styles.track}>
         <div className={styles.line} aria-hidden="true"><div ref={fill} className={styles.fill} /></div>
