@@ -31,7 +31,7 @@ export function SceneCanvas({ draw, className = "", options }: { draw: DrawFn; c
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (reduced || !visible) render(performance.now());
+      render(performance.now()); // resizing clears the canvas: redraw now, not next frame, or it flashes blank
     };
     const loop = (now: number) => {
       render(now);

@@ -10,7 +10,7 @@ export function TitleCard() {
 
     return (
         <>
-            <section id="TitleCard" className="flex flex-col font-(--font-large) items-center justify-center h-dvh bg-linear-to-b from-transparent from-5% to-surface-section text-hero-text cursor-default overflow-hidden">
+            <section id="TitleCard" className="flex flex-col font-(--font-large) items-center justify-center h-svh bg-linear-to-b from-transparent from-5% to-surface-section text-hero-text cursor-default overflow-hidden">
                 <style>
 {`
 .shift-in {
