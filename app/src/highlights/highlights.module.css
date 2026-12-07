@@ -94,7 +94,7 @@
 
 /* Phones, and short screens such as landscape phones: stack text over media. */
 /* Phones, and short screens such as landscape phones: text on top, media fills whatever height is left,
-   so each scene is exactly one screen tall. On very small screens the media stops at 140px and the scene grows. */
+   so each scene is one screen tall (with the browser toolbar hidden). On very small screens the media stops at 140px and the scene grows. */
 @media (max-width: 767px), (max-height: 600px) {
   .scene { flex-direction: column; align-items: stretch; padding: 40px 20px 28px; }
   .wrap { flex: 1; display: flex; flex-direction: column; gap: 20px; }

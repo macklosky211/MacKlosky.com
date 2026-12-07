@@ -71,6 +71,12 @@ describe("createSoftSnap controller", () => {
     f.set(1150); snap.onScroll(); f.flush(); // momentum keeps scrolling after lift
     expect(f.y).toBe(1150);
   });
+  test("a touchscreen laptop: after a tap, the mouse wheel or trackpad snaps again", () => {
+    const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
+    snap.onTouchStart(); snap.onTouchEnd();
+    snap.onWheel(false); f.set(1250); snap.onScroll(); f.flush();
+    expect(f.y).toBe(2000);
+  });
   test("a touchmove cancels a snap in progress", () => {
     const f = fakeEnv(1000); const snap = createSoftSnap(f.env);
     f.set(1250); snap.onScroll();

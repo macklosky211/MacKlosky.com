@@ -69,7 +69,7 @@ export type SnapEnv = {
 
 /**
  * The soft-snap state machine, independent of the DOM so it can be tested.
- * Touch scrolling is never snapped (it fought flicks and momentum on phones); arrow keys scroll freely until the next wheel or click.
+ * Touch scrolling is never snapped (it fought flicks and momentum on phones) until the next wheel; arrow keys scroll freely until the next wheel or click.
  * After a notched mouse wheel it waits longer, never pulls back, and only finishes a move that is past halfway.
  */
 export function createSoftSnap(env: SnapEnv) {
@@ -117,7 +117,7 @@ export function createSoftSnap(env: SnapEnv) {
     },
     onProgrammaticScroll(target: number) { cancel(); disarm(); heading = target; },
     onKey(key: string) { cancel(); heading = null; keyFree = ARROW_KEYS.has(key); },
-    onWheel(isNotched = false) { cancel(); heading = null; keyFree = false; notched = isNotched; },
+    onWheel(isNotched = false) { cancel(); heading = null; keyFree = false; notched = isNotched; touched = false; }, // touch never fires wheel events
     onTouchStart() { cancel(); disarm(); heading = null; touched = true; },
     onTouchMove() { cancel(); disarm(); touched = true; },
     onTouchEnd() { cancel(); disarm(); },
