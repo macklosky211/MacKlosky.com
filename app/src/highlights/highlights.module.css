@@ -1,8 +1,8 @@
 /* Highlight scenes. Colors come from the --color-scene-* tokens in app/globals.css. */
 
 .scene {
-  /* At least one screen; grows when content needs more (short laptops, landscape phones). The soft snap handles tall scenes. */
-  position: relative; min-height: 100vh; min-height: 100lvh; /* lvh: a full phone screen that does not resize as the address bar moves */ overflow: hidden;
+  /* At least one screen; grows when content needs more (short laptops, landscape phones). The soft snap handles tall scenes; on phones the browser snaps (globals.css). */
+  position: relative; scroll-snap-align: start; min-height: 100vh; min-height: 100lvh; /* lvh: a full phone screen that does not resize as the address bar moves */ overflow: hidden;
   display: flex; align-items: center; justify-content: center; padding: 6vw; color: #fff;
 }
 .wrap {

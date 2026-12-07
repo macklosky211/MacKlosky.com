@@ -3,7 +3,7 @@
 .tl {
   background: radial-gradient(#ffffff26 1px, transparent 1.5px) 0 0 / 22px 22px,
               linear-gradient(var(--color-surface-section), var(--color-surface-page));
-  padding: 16vh 6vw 24vh; position: relative; color: var(--color-ink-strong); overflow: hidden;
+  padding: 16vh 6vw 24vh; position: relative; scroll-snap-align: start; color: var(--color-ink-strong); overflow: hidden;
 }
 .title { text-align: center; font-size: clamp(44px, 6vw, 84px); color: #fff; font-weight: 800; line-height: 1; }
 .sub { text-align: center; color: var(--color-ink-body); margin: 14px 0 10vh; font-size: 17px; }

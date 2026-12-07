@@ -129,7 +129,7 @@ export function createSoftSnap(env: SnapEnv) {
 export function useSoftSnap(targets: RefObject<HTMLElement | null>[]): void {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Phones and tablets: no snap at all; it fought flicks and momentum scrolling.
+    // Phones and tablets snap with native CSS scroll snapping instead (globals.css): this script fought flicks and momentum.
     if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
 
     const snap = createSoftSnap({

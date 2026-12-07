@@ -145,6 +145,13 @@ html {
     font-family: var(--font-para), var(--font-mono), var(--font-large), sans-serif !important;
 }
 
+/* Phones and tablets: the browser's own snapping (the script snap in softSnap.ts is off there).
+   It rides along with flicks and momentum instead of fighting them; proximity = only when you stop near a section.
+   Snap points: the hero, each highlight and the top of the timeline. */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    html { scroll-snap-type: y proximity; }
+}
+
 body {
     padding: 0;
     margin: 0;
